@@ -1,0 +1,132 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[hang,flushmargin]{footmisc}
+
+% ===== HEBREW SUPPORT =====
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{english}
+\setotherlanguage{hebrew}
+\newfontfamily\hebrewfont[Script=Hebrew]{Noto Sans Hebrew}  % Change to available Hebrew font
+% If the above doesn't work, use this alternative:
+\usepackage[english,hebrew]{babel}
+\usepackage{culmus}  % For Hebrew fonts in Ubuntu
+% ==========================
+
+% Page layout
+\geometry{margin=1in}
+\onehalfspacing
+
+% Title information
+\title{Computational Analysis of Textual Mouvance in the Babylonian Talmud:\\
+A Methodological Exploration of Gittin Tractate Variants}
+\author{Your Name}
+\date{\today}
+
+\begin{document}
+
+% Title page
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+This preliminary work is aimed to methodologically explore key Babylonian Talmud manuscripts of the Gittin tractate which supposedly form the blueprints of the current widely circulated printed edition known as The Vilna Print. In a comparative fashion, I combinatorically align the manuscripts against each other, rearranged where needed to follow the Vilna sequence, and highlight their differences through various means of computational evaluations. At the micro level, I dissect sections of Talmudic paragraphs to find key insights pertaining to the syntactical and lexical variations of the manuscripts, which enable a macro-level overview of the idiosyncrasies embedded in each composition and which characterize it as a whole.
+
+Prospectively, these analyses can greatly assist in tracing fluidity of these prehistorical (medieval) manuscripts and how they evolved throughout the generations and were handed over to us in the current form of the printed Talmud, as well as conducting stemmatology research that is valuable in deciphering the tempo-spatial relationships among these versions of the Babylonian Gittin Talmud tractate.
+\end{abstract}
+
+\newpage
+
+\section{Introduction}
+
+The study of medieval texts has been profoundly shaped by the concept of \emph{mouvance}, introduced by Paul Zumthor to describe the intrinsic instability and fluidity of works that circulated in multiple, non-identical versions due to oral transmission, scribal innovation, and localized adaptation \citep{zumthor1972}. This stands in contrast to the Lachmannian textual criticism goal of reconstructing a single, original archetype. Joseph Bédier, who viewed Lachmannian textual criticism as biased, pushed for manuscript-based editing. The Bédier paradox occurs when most stemmata default to bipartite trees, which he viewed as an authenticity flaw \citep{roelli2020}. (Although recent simulations show that most trees, $\sim$60\%, are indeed of out-degree 2 \citep{camps2025}, his claim remains valid in many instances.) The New Philology takes the Bédier view to an extreme and rejects the error-correction paradigm altogether. Zumthor's \emph{mouvance} captures this idea of textual instability; it denotes the fluidity and instability of medieval texts, which often circulated in multiple, non-identical versions due to oral transmission, scribal innovation, or localized adaptation.\footnote{\citet{sokoloff1990} argues that since Hebrew was rarely used in everyday life, regional Aramaic took its place in classical transmissions.}
+
+This exploration is foundational to the application of these principles to Rabbinic literature, where the degree of fluidity varies dramatically. Manuscripts of the Hebrew Bible exhibit remarkable stability,\footnote{According to \citet{haran1993}, ``[...] the composition of the Mikra books was, to a large extent, their canonization'', which stands in contrast to the various LXX editions and notwithstanding the anomaly presented in the Dead Sea Scrolls.} while texts like the Talmud or liturgical compilations show significant variance in order, content, and language. As \citet{sokoloff1990} notes, the vernacular use of regional Aramaic further influenced classical transmissions. Here we seek to move from anecdotal observations to a systematic, data-driven typology. We ask: what are the quantifiable parameters of \emph{mouvance}, and how do they correlate with a text's genre, status, and context?
+
+Fundamentally an oral tradition, the first known handwritten manuscripts of the Babylonian Talmud known to us were composed in the 9th century \citep[see for example]{}. Throughout the centuries, many handwritten versions of the Talmud appeared in various geographical locations, which can differ fundamentally, particularly in the Aramaic language sections. The variations can be based on morphological, lexical, and syntactic traditions resulting from stylistic preferences of the authoritative hand---these can result either from direct oral transfer or from copying, or a combination of both. This will assist in creating a typology of textual \emph{mouvance} (variance, or fluidity) on the one hand, and on the other to reconstruct the prehistory of Tannaitic texts via source and redaction criticism; correlating Tannaitic Midrashim (TM) with M and T on the sentence level to enable a broader investigation of the evolution of larger parallel units that uncovers redactional layers and infer paths of transmission predating the canonical works. Initially, the work evolved from this analysis will attempt to categorize the nature and degree of scribal intervention whilst being attentive to genre, text status, and redactorial type; indeed the methods developed herein will strive to be as agnostic as possible with regard to text so they can be applied irrespective of these features, yet will be accessible to easy inclusion of unique characteristics of each type of work.
+
+In the analysis presented here I use data from 15 manuscripts: five printed---Vilna (1880s; mixed Italian/Ashkenazic tradition), Ferrara (1550s; Italian), Venice (1520s; Italian), Bologna (1488; Italian), and Soncino (1488; Italian)---and ten handwritten manuscripts: Firkovich (10--11th century), Oxford 368 (1367), JTS: Rab 23 (13--14th century, Sephardic, Spain), Vatican 14, Vatican 13, Vatican 12 (13--14th century; Ashkenazic, Germany), and Munich 95 (1342; Ashkenazic, France), including also the Cairo Geniza fragments CUL: T-S A and B (10--11th centuries; Oriental, Egypt), and Oxford: Heb. f. 56/90--95 (13--14th century; Oriental, Egypt). I begin with a pairwise, section-by-section alignment, with multiple comparison paradigms with syntactic and lexical awareness, to get a broad feeling of the Gittin tractate along its various ways of written transmission. The interface produced here helps the reader to easily navigate through the sections and to examine various facets from small nuances like differences in abbreviations, to major insertions and deletions and stylistic preferences of the redactorial hand, as well as to place them in space and time. A broad overview of text reuse is being examined by form of comparative heatmaps---both within a given manuscript, and between one manuscript and another. Then I strive to find common patterns, utilizing the same metrics I used for the initial analysis---by using the similarity values of all 15 manuscripts in a unified matrix for each section, similar sections can be grouped via state-of-the-art clustering approaches including deep autoencoder neural network clustering.
+
+\section{Results}
+
+To compare each micro section in the Gittin tractate across the manuscripts, where each section is composed of several lines of a page, I adapted several algorithms to align and quantify the similarity between each textual unit. The global Needleman--Wunsch algorithm, the local (by virtue of a `0 restart') Smith--Waterman algorithm, the fuzzy and the character-based 3-gram algorithms are lexical and syntactical sensitive, whereas the bag-of-words based 3-gram and [...] are lenient in their syntactical matching and focus on lexical identities. Figure 1a shows similarity scores between the first section of the tractate, specifically between Vilna and Venice editions. As the editions at this unit differ only at a single word---the abbreviation in the Venice edition for \texthebrew{חכ"א} vs \texthebrew{חכמים אומרים}---the scores are high. Figures 1b and 1c show the heatmaps of the Smith--Waterman (orange) and Needleman--Wunsch (blue) alignments; a smooth diagonal that grows in shade intensity is an indication of a good alignment---[...]. The best matching sequence decided via Smith--Waterman is indicated in Figure 1d; except for the mismatches indicated by dots for the above words, the alignment has perfect matching. A Jaccard-based similarity (Figure 1e) runs along non-overlapping windows to illustrate the consensus across the textual units. In comparison, Supplementary Figure 1a and 1b show 20\% and 100\% positional word scrambling; accordingly the syntactical sensitive algorithms drop in score gradually while the lexical-only aware ones are not significantly changed.
+
+In order to identify text reuse on a broad scale, I have plotted the entire rows with their various metrics on separate heatmaps for both intra- (within a manuscript) and inter-alignments (between manuscripts). This highlights regions where text ``leakage'' has occurred---as expected from a heavy use of formulaic phrases in the Talmud, which often recycle word and phrase use---indeed it's a strong feature of traditional works in particular. This can be seen in proximity to the diagonal, which suggests repeated key elements of \emph{sugiyot}, but also in more distant off-diagonal regions. This is amplified by discretizing the continuous scale to 5 integers (Figure X). Islets appear on rows...[...] a closer look shows that indeed [...]
+
+I then leveraged the inter-textual similarities to construct for each row in the dataset a 15$\times$15 matrix pertaining to each manuscript. This allows a construction of phenetic dendrograms that reveal the hierarchical relations among the manuscripts based on 1-similarities = distance; while this is not the common cladistic approach used in stemmatology it is nonetheless useful to give a practical sense of the gross differences between the manuscripts. Figure 1 shows a sample of these dendrograms, and hints on a common pattern across some sections of the compositions.
+
+To cluster related sections together it is helpful to utilize these per row and across manuscripts matrices, which make a profile of the rows in terms of distances across the manuscripts. To achieve this, I used HDBSCAN, t-SNE, and autoencoders separately and arrived at a consensus of 13 clusters. Figure Xa shows the clusters plotted via t-SNE algorithm and bounded by the regions determined from DBSCAN and the autoencoders. There are 13 clusters, the largest is cluster 1, with 317 rows, then cluster 4 with [], then cluster 3. Examining the content of all clusters, it can be seen that each contain on average approximately [] subclusters; on average x\% are of the same page.
+
+Lastly, to refine the insights gained from the pairwise alignment, and as a preprocessing stage for a more robust cladistic analysis, I conducted multiple sequence alignment [..]
+
+\section{Discussion}
+
+This work aims to provide an initial ``feel'' of the Gittin tractate in light of various medieval manuscripts including Geniza fragments, as well as canonical printed editions.
+
+\section{Materials and Methods}
+
+\subsection{Data}
+
+The data is comprised of a corpus of 15 manuscripts, namely [...]. These were divided into sections and rearranged according to the Vilna Press edition. The sections were decoded as follows [...]. Whenever a section contained a single line, and/or it had a juxtaposing row id with the consecutive line, this section was merged with the previous line. The manuscripts were transcribed as part of the Hakhi Garsinan project.
+
+\subsection{Alignment and Similarity Scores}
+
+\subsubsection{Smith--Waterman}
+This algorithm is adapted from sequence alignment in genetics. A score matrix and a trace matrix with shapes $(n+1)\times(m+1)$ where $n$, $m$ are the number of characters for the compared sequences are initialized with zeroes. Match score, mismatch, and gap penalties are determined ahead of filling up the matrices. The scoring matrix begins at the top left cell which is always initialized to 0. Then it moves left to right, and checks if Sequence $A[i-1] =$ Sequence $B[j-1]$, then three directions are checked: up, left, and (upward) diagonal; it adds the match/mismatch score to the diagonal, and the up and left directions are considered gaps and thus are deducted by the gap penalty before being compared via $\max(0, \text{diagonal}, \text{up}, \text{left})$. Notably, a negative value is initialized to 0 and that's where the algorithm stops.
+
+\subsubsection{Needleman--Wunsch}
+[...]
+
+\subsubsection{Gestalt Score}
+[...]
+
+\subsubsection{Fuzzy String Matching}
+[...]
+
+\subsubsection{N-gram and Bag of Words N-gram}
+[...]
+
+\subsubsection{Statistical Matching}
+[...]
+
+\subsubsection{Jaccard Similarity}
+[...]
+
+\subsubsection{Multiple Sequence Alignment}
+[...]
+
+\subsection{Clustering}
+
+\subsubsection{Hierarchical Clustering}
+[...]
+
+\subsubsection{HDBSCAN}
+[...]
+
+\subsubsection{Autoencoder}
+[...]
+
+\subsubsection{t-SNE}
+[...]
+
+\subsubsection{Validation Metrics}
+Silhouette Score, Davies--Bouldin Index, Calinski--Harabasz Index [...]
+
+\bibliographystyle{apalike}
+\bibliography{ref}
+
+\end{document}

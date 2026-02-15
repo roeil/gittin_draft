@@ -1,0 +1,896 @@
+\documentclass[12pt, a4paper]{article}
+% ========== HEBREW SUPPORT ==========
+\usepackage[utf8]{inputenc}
+\usepackage{longtable}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{english}
+\setotherlanguage{hebrew}
+\newfontfamily\hebrewfont{Noto Sans Hebrew}[
+  Script=Hebrew,
+  Scale=MatchLowercase
+]
+% ====================================
+\setotherlanguage{hebrew}
+%\usepackage{bidi}
+\usepackage{adjustbox}
+\usepackage{float}
+\floatplacement{figure}{H}
+\usepackage{tikz}
+\usepackage{svg}
+\svgpath{{multi\_algorithm\_analysis\_encoded\_rows\_04/}}
+\usepackage{graphicx}
+%\usepackage{amsmath}
+%\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{setspace}
+%\usepackage{natbib}
+\bibliographystyle{plainnat}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[hang,flushmargin]{footmisc}
+
+
+\usepackage[numbers,sort&compress]{natbib}
+%\bibliographystyle{plain}  % Simple numeric style
+
+
+\usepackage{draftwatermark}
+\SetWatermarkText{1st DRAFT}
+\SetWatermarkScale{1}  % Size of watermark
+\SetWatermarkColor[gray]{0.96}  % Light gray color
+
+
+
+
+% Page layout
+\geometry{margin=1in}
+\onehalfspacing
+
+% Title information
+\title{Computational Analysis of the Babylonian Talmud:\\
+A Methodological Exploration of Gittin Tractate Witnesses}
+\author{Roei Levy}
+\date{\today}
+
+\begin{document}
+
+% Title page
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+%This preliminary work is aimed to methodologically explore key Babylonian witnesses of the Gittin tractate which supposedly form the blueprints of the current widely circulated printed edition known as The Vilna Print. In a comparative fashion, I combinatorically align the mss against each other, rearranged where needed to follow the Vilna sequence, and highlight their differences through various means of computational evaluations. At the micro level, I dissect sections of Talmudic paragraphs to find key insights pertaining to the syntactical and lexical variations of the mss, which enable a macro-level overview of the idiosyncrasies embedded in each composition and which characterize it as a whole.
+
+%Prospectively, these analyses can greatly assist in tracing fluidity of these prehistorical (medieval) witnesses and how they evolved throughout the generations and were handed over to us in the current form of the printed Talmud, as well as conducting stemmatology research that is valuable in deciphering the tempo-spatial relationships among these versions of the Babylonian Gittin Talmud tractate.
+This study presents a computational and methodological analysis of the Babylonian Talmud tractate Gittin, focusing on the degree and structure of textual variation among its medieval manuscript witnesses and early printed editions. Drawing on a corpus of fifteen witnesses — ranging from tenth/eleventh-century Geniza fragments and manuscripts to incunabula and the canonical Vilna print — I apply a suite of alignment- and similarity-based algorithms to quantify lexical and syntactic variation at multiple textual scales. Pairwise local and global sequence alignment (Smith–Waterman and Needleman–Wunsch), alongside complementary n-gram, and fuzzy-matching approaches, are used to characterize both micro-level divergences and macro-level patterns of textual reuse.
+
+Building on these similarity measures, I explore phenetic clustering, density-based methods, and nonlinear latent-space modeling to assess the coherence of textual families and to evaluate the limits of bifurcating tree representations in a tradition marked by contamination and horizontal transmission. Rather than advancing a definitive stemma, this work establishes a rigorous computational framework for analyzing mouvance in rabbinic literature, highlighting where distance-based models succeed, where they fail, and how future cladistic and network-based approaches may more accurately represent the transmission history of the Babylonian Talmud.
+
+
+
+\end{abstract}
+
+\newpage
+
+\section{Introduction}
+
+The study of medieval texts has been profoundly shaped by the concept of \emph{mouvance}, introduced by Paul Zumthor to describe the intrinsic instability and fluidity of works that circulated in multiple, non-identical versions due to oral transmission, scribal innovation, and localized adaptation \citep{zumthor1972}. The Bédier paradox occurs when most stemmata default to bipartite trees, which he considered to be an authenticity flaw \citep{roelli2020}. The New Philology takes the Bédier view to an extreme and rejects the error-correction paradigm altogether. Zumthor's \emph{mouvance} captures this idea of textual instability; it denotes the fluidity and instability of medieval texts, which often circulated in multiple, non-identical versions due to oral transmission, scribal innovation, or localized adaptation.\footnote{\citet{sokoloff1990} argues that since Hebrew was rarely used in everyday life, regional Aramaic took its place in classical transmissions.}
+
+The exploration herein is foundational to the application of these principles to Rabbinic literature, where the degree of fluidity varies dramatically. Manuscripts of the Hebrew Bible exhibit remarkable stability,\footnote{According to \citet{haran1993}, ``[...] the composition of the Mikra books was, to a large extent, their canonization'', which stands in contrast to the various LXX editions and notwithstanding the anomaly presented in the Dead Sea Scrolls.} while texts like the Talmud or liturgical compilations show significant variance in order, content, and language. As \citet{sokoloff1990} notes, the vernacular use of regional Aramaic further influenced classical transmissions. Here we seek to move from anecdotal observations to a systematic, data-driven typology.
+
+Fundamentally an oral tradition, the Babylonian Talmud was committed to writing relatively late, with the earliest extant handwritten manuscripts dating to the ninth century \citep[see][pp. 45–48]{Brody1998}. The oldest substantially complete witness is the Sassoon 108 manuscript (formerly Sassoon 522), generally assigned to this period, while the earliest most complete manuscript (ms) represented in the present corpus is Firkovich 187, dated to the tenth–eleventh centuries \citep{Sassoon1932}. Over the subsequent centuries, the Talmud was transmitted in numerous handwritten copies across a wide geographical range, giving rise to considerable textual diversity - most prominently in the Aramaic strata of the text \citep{Kalmin2006}. This variability manifests at morphological, lexical, and syntactic levels and reflects the cumulative effects of oral transmission, scribal copying practices, regional linguistic norms, and editorial intervention \citep{Friedman2010}.
+
+The analytical framework developed here is intended to move beyond descriptive accounts of such variation by providing a systematic, quantitative typology of textual mouvance. Rather than presupposing a stable archetype, the approach treats variance as an intrinsic property of the transmission process and seeks to characterize its structure and extent across witnesses. While the broader implications of this work intersect with questions of source and redaction criticism — particularly in relation to the prehistory of Tannaitic material and its incorporation into later rabbinic corpora \citep{Moscovitz2002} — the primary focus of the present study is methodological. Specifically, it aims to assess how different computational similarity measures capture scribal intervention, reuse, and reconfiguration at multiple textual scales. The methods employed are designed to be as text-agnostic as possible, enabling application across diverse manuscript traditions, while remaining sufficiently flexible to accommodate genre-specific features and the distinctive transmission dynamics of rabbinic literature.
+
+
+%Fundamentally an oral tradition, the first known handwritten manuscripts (mss) of the Babylonian Talmud known to us were composed in the 9th century \citep[see for example]{}. Throughout the centuries, many handwritten versions of the Talmud appeared in various geographical locations, which can differ fundamentally, particularly in the Aramaic language sections. The variations can be based on morphological, lexical, and syntactic traditions resulting from stylistic preferences of the authoritative hand-these can result either from direct oral transfer or from copying, or a combination of both. This will assist in creating a typology of textual \emph{mouvance} (variance, or fluidity) on the one hand, and on the other to reconstruct the prehistory of Tannaitic texts via source and redaction criticism; correlating Tannaitic Midrashim (TM) with M and T on the sentence level to enable a broader investigation of the evolution of larger parallel units that uncovers redactional layers and infer paths of transmission predating the canonical works. Initially, the work evolved from this analysis will attempt to categorize the nature and degree of scribal intervention whilst being attentive to genre, text status, and redactorial type; indeed the methods developed herein will strive to be as agnostic as possible with regard to text so they can be applied irrespective of these features, yet will be accessible to easy inclusion of unique characteristics of each type of work.
+
+%In the analysis presented here I use data from 15 Babylonian Gittin witnesses: five printed-Vilna (Romm press, 1880s; mixed Italian/Ashkenazic tradition), Ferrara (1550s; Italian), Venice (Bomberg press, 1520s; Italian), and the incunabula Bologna (1488; Italian), and Soncino (1488; Italian)-and ten handwritten mss: Firkovich (10-11th century; Oriental, Egypt), Oxford 368 (1367; Ashkenazic, Germany) \citep{oxford368}, JTS: Rab 23 (13-14th century; Sephardic, Spain), Vatican 14, Vatican 13, Vatican 12 (13-14th century; Ashkenazic, Germany) \citep{vatican}, and Munich 95 (1342; Ashkenazic, France), including also the Cairo Geniza fragments CUL: T-S A and B (10-11th centuries; Oriental, Egypt), and Oxford: Heb. f. 56/90-95 (13-14th century; Oriental, Egypt). I begin with a pairwise, section-by-section alignment, with multiple comparison paradigms with syntactic and lexical awareness, to get a broad feeling of the Gittin tractate along its various ways of written transmission. 
+
+In the analysis presented here I use data from 15 Babylonian Gittin witnesses: five printed — the incunabula Bologna (1488; Italian) and Soncino (1488; Italian), Venice (Bomberg press, 1520s; Italian), Ferrara (1550s; Italian), and Vilna (Romm press, 1880s; mixed Italian/Ashkenazic tradition ) — and ten handwritten mss: Firkovich (10–11th century; Oriental, Egypt), the Cairo Geniza fragments CUL: T-S 78 and 90 (10–11th centuries; Oriental, Egypt), Oxford: Heb. f. 56/90–95 (13–14th century; Oriental, Egypt), JTS: Rab 23 (13–14th century; Sephardic, Spain), Vatican 140, Vatican 130, Vatican 127 (13–14th century; Ashkenazic, Germany) \citep{vatican}, Munich 95 (1342; Ashkenazic, France), and Oxford 368 (1367; Ashkenazic, Germany) \citep{oxford368}. I begin with a pairwise, section-by-section alignment, with multiple comparison paradigms with syntactic and lexical awareness, to get a broad feeling of the Gittin tractate along its various ways of written transmission.
+
+This work facilitates examination of variation at multiple scales, ranging from fine-grained features — such as differences in abbreviations and orthographic conventions — to substantial insertions, omissions, and stylistic preferences attributable to redactional activity. These features are further contextualized spatially and temporally across the manuscript tradition. To obtain a synoptic view of textual reuse, comparative approaches are employed, to investigate both within individual witnesses and across pairs of manuscripts, allowing recurring sequences and parallel passages to be identified visually. Building on these pairwise comparisons, similarity values computed for all fifteen manuscripts are aggregated into unified section-level matrices. These matrices are then used to identify recurring structural patterns through unsupervised clustering, including density-based methods and deep autoencoder–based latent-space modeling.
+%The interface provided here helps the reader to easily navigate through the sections and to examine various facets from small nuances like differences in abbreviations, to major insertions and deletions and stylistic preferences of the redactorial hand, as well as to place them in space and time. A broad overview of text reuse is being examined by form of comparative heatmaps-both within a given manuscript, and between one manuscript and another. Then I strive to find common patterns, utilizing the same metrics I used for the initial analysis-by using the similarity values of all 15 mss in a unified matrix for each section, similar sections can be grouped via state-of-the-art clustering approaches including deep autoencoder neural network clustering.
+
+This effort provides foundations for a rigorious \emph{mouvance} and cladistic stemmatology analyses aim to trace both the synchronic variance and the diachronic development of textual traditions, offering a more nuanced model for understanding the composition and transmission of Rabbinic literature. 
+
+
+\newpage
+\section{Results}
+\subsection{Pair wise alignments}
+
+To compare each micro section in the Gittin tractate across the witnesses, where each section is composed of several lines of a page, I adapted several algorithms to align and quantify the similarity between each textual unit. The global Needleman-Wunsch (NW) algorithm, the local (by virtue of a zero-restart) Smith-Waterman (SW) algorithm, the fuzzy matching, and the character-based 3-gram, and statistical (3- and 2-gram based, order preserved) algorithms are all lexical and syntactical sensitive, whereas the bag-of-words based 3-gram and bag-of-chars-Ngrams algorithms are lenient in their syntactical matching and focus on lexical identities. Figure 1 A shows similarity scores between the first section of the tractate, namely 103060021\_007\_015 [Foilo 2, page 1, lines 7 to 15], specifically between Venice and Firkovich witnesses. 
+
+As these witnesses at this section are fairly distinguished at their character level, but consistent syntactycally, the syntactic oriented procedures' scores are high in comparison to the 3- and 2-gram lexical ones, with the exceptions of gestalt algorithm which is sensitive to 'noise', and bag-of-char-Ngrams (3-grams) which often concatenates common morphological prefixes and suffixes (such as the Hebrew conjunctive 'vav' or plural endings) with the inter-word spacing, thereby artificially inflating the similarity score through high-frequency grammatical particles rather than unique lexical roots.
+
+
+
+%As these witnesses at this textual unit differ only at a single word-the abbreviation in the Venice edition for \texthebrew{א}"\texthebrew{חכ} vs \texthebrew{חכמים אומרים} - the scores are high throughout the metrics (Figure 1 .
+
+\begin{figure}[H]%[htbp]
+    \centering
+        \begin{tikzpicture}
+                \node[anchor=south west, inner sep=0] (image) at (0,0){
+    % Use 70-80% of page height for image, rest for caption
+    \includegraphics[width=\textwidth, height=0.658\textheight, keepaspectratio]{bavli_gittin_encoded_04_cleaned_14/103060021_007_015_Venice_vs_Firkovich187.pdf}
+    };
+         \begin{scope}[x={(image.south east)},y={(image.north west)}]
+            % Add labels at relative coordinates (0-1 scale)
+            \node[fill=white, minimum size=1.5em,
+                  font=\bfseries\large, opacity=0.5] at (0.05, 0.9) {A};
+            \node[draw=white, fill=white, minimum size=1.5em,
+                  font=\bfseries\large, opacity=0.5] at (0.05, 0.7) {B};
+            \node[draw=white, fill=white, minimum size=1.5em,
+                  font=\bfseries\large, opacity=0.5] at (0.05, 0.45) {D};
+
+            \node[draw=white, fill=white, minimum size=1.5em,
+                  font=\bfseries\large, opacity=0.5] at (0.05, 0.15) {E};
+            \node[draw=white, fill=white, minimum size=1.5em,
+                  font=\bfseries\large, opacity=0.5] at (0.55, 0.7) {C};
+        \end{scope}
+    \end{tikzpicture}
+    \vspace{0.2em}  % Small space before caption
+	\captionsetup{font=scriptsize}
+    \caption{%
+        \textbf{Pairwise alignment of section 103060021\_007\_015}.
+         An overview of a single section of the Gittin tractate between the witnesses Venice (Bomberg edition, printed) and Firkovich 187 (handwritten, 10-11th centuries).
+	 \textbf{(A)} Comparison of various metrics of similarity between the witnesses; barplot, from left to right: SW, NW (local and global alignments, respectively; conserve both syntactical and lexical structures), Gestalt algorithm (syn. and lex. conserved), fuzzy word alignemnt (lex. only), 3-gram matching (syn. and lex.), statistical matching (2- and 3-gram based with cosine similarity; lex only), bag-of-words 3-gram (syn. and lex.), and bag-of-char 3-gram (lex. only).
+	\textbf{(B)} Heatmaps for NW (blue) and SW (orange)
+	\textbf{(C)} SW and NW matches, mismatches, and gaps counts
+	\textbf{(D)} Left: the compared sections side-by-side, right: the best matching segment as decided by SW restart cell
+	\textbf{(E)} Left: Jaccard similairty continous (non-overlapping 50-char windows) scores, right: radarplot that summarizes the metrics results.
+	}
+    \label{fig:manuscript-analysis}
+\end{figure}
+
+
+%To compare each micro section in the Gittin tractate across the mss, where each section is composed of several lines of a page, I adapted several algorithms to align and quantify the similarity between each textual unit. The global Needleman-Wunsch (NW) algorithm, the local (by virtue of a `0 restart') Smith-Waterman (SW) algorithm, the fuzzy and the character-based 3-gram algorithms are lexical and syntactical sensitive, whereas the bag-of-words based 3-gram and bag-of-word-bigrams (order-insensitive lexical matching) algorithms are lenient in their syntactical matching and focus on lexical identities. Figure 1 shows similarity scores between the first section of the tractate, specifically between Vilna and Venice editions. As the editions at this unit differ only at a single word-the abbreviation in the Venice edition for \texthebrew{א}"\texthebrew{חכ} vs \texthebrew{חכמים אומרים}-the scores are high as attested by Figure 1 A. 
+
+Figures 1 B and C show the heatmaps of the SW (orange) and NW (blue) alignments; a smooth diagonal that grows in shade intensity is an indication of a good alignment - suggesting stable scribal transmission with minor variations, whereas fragmented or interrupted diagonals would indicate more significant textual corruption or editorial intervention. A representative (high quality) matching sequence decided via SW is indicated in Figure 1 C; the best matching segment (Figure 1 D, right panel) has perfect matching, except for the mismatches and gaps indicated by dots and gaps, respectively. 
+
+A Jaccard-based similarity (Figure 1 E and Supplementary Figures 1 to 3 E) runs along non-overlapping windows to illustrate the similarity across the textual units. In Figure 1 F it can be seen dropping in value, as indeed the texts compared degarde in similarity; thus is also due to the artifical insertion \texthebrew{שינוי סדר} (order change) at the end of the Firkovich ms which marks the reordering done for the sake of synopsis according to the Vilna layout upon digital transcription. In comparison, Supplementary Figure 1 to 3 show 20, 40, and 100\% positional word scrambling, respectively: the syntactic based scores are dropped dramatically, and the heatmaps show disrupted patterns with multipal diagonals, signalling multiple tiny alignments driven by the Smith-Waterman algorithm's zero-restart capability, which attempts to salvage local matches in the absence of global coherence. Conversely, the lexical-only algorithms (such as Bag-of-Words and Statistical matching) remain relatively robust as the vocabulary inventory is preserved; however, they exhibit a partial decline at higher entropies (100\% scrambling). 
+
+%; accordingly the syntactical sensitive algorithms drop in score gradually while the lexical-only aware ones are not significantly altered. 
+Lexical algorithms show eventually partial decline at higher entropies because they inadvertently capture cross‑word character sequences through sliding‑window n‑gram extraction. This reveals they are not perfectly syntax‑agnostic but retain sensitivity to character‑adjacency patterns that depend on word order. The residual similarity represents pure vocabulary overlap; the observed drop in similarity scores for lexical algorithms at 100\% word scrambling reveals a methodological refinement: 'bag-of-words' algorithms in this implementation maintain some degree of local syntax preservation. 
+
+
+\subsection{Intra- and inter-text reuse}
+In order to identify text reuse on a broad scale, I plotted the various metrics of each section on separate heatmaps for both intra- (within a witness) and inter-alignments (between witnesses). This highlights regions where text `leakage' has occurred - as expected from a heavy use of formulaic phrases in the Talmud, which often recycle word and phrase use; indeed it's a hallmark of traditional works in general. This can be seen in proximity to the diagonal, which suggests repeated key elements of \emph{Sugiyot}, but also in more distant off-diagonal regions. In the Vilna edition, similairity scores higher than 0.7 (0.07\%; 765 pairs) are often concentrated in proximity to the diagonal, which testifies on text reuse being mainly 'leaked' to consecutive lines (Supplemetary Figure 4), but in some cases can be found in more distant areas, for example sections 103060171\_024\_031 vs 103060162\_003\_016, which appear on consecutive Folios (Folio 16, page 2, lines 3 to 16, vs Folio 17, page 1, lines 24 to 31) and which reuse the phrase: 
+
+\begin{hebrew}
+	\noindent\hfill\texthebrew{$[...]  "$ שנים אומרים בפנינו נכתב ואחד אומר בפני נחתם פסול ורבי יהודה מכשיר טעמא דאין הגט יוצא מתחת ידי שניהם הא גט יוצא מתחת ידי שניהם מכשרי רבנן אמר ליה אין $"  [...]$}\hfill\null
+\end{hebrew}
+
+\noindent{as well as in remote sections e.g. in 103060032\_009\_017 vs 103060861\_011\_019 (Folio 3 Page 2 lines 9 to 17 vs Folio 86 Page 1 lines 11 to 19) which reuse:}
+
+\begin{hebrew}
+	\noindent\hfill\texthebrew{$[...]  "$ גיטין פסולין ואם נשאת $)$ניסת$($ הוולד כשר כתב בכתב ידו ואין עליו עדים יש עליו עדים ואין בו זמן יש בו זמן ואין בו אלא עד אחד הרי אלו שלשה גיטין פסולין ואם נשאת $)$ניסת$($ הולד כשר $"  [...]$}\hfill\null 
+\end{hebrew}
+
+Interestingly, in the last section the verb \emph{marrying}, \texthebrew{נישאת}, appears as \texthebrew{ניסת} in Folio 3, page 2, and in its common form \texthebrew{נישאת} on Folio 86, page 1 in the same edition (Vilna), which suggests that these versions were transmitted from different sources. The latter 'correct' form appears across the witnesses on Folio 3 in Munich, Firkovich, Vatican 127, Vatican 140, Oxford 56, and CUL:T-S A 90 (this entire section is missing here in Ferrara, Soncino, Oxford 368, CUL:T-S 78, Bologna, and JTS), and on Folio 86 in Vilna, Venice, Firkovich, Vatican 130, Ferrara, and Soncico (this entire section is missing here in Oxford 56, Oxford 368, Vatican 127, CUL:T-S 78 and 90, Bologna and JTS); whereas the former 'incorrect' spelling appears on Folio 2 in Vilna, Venice, and Vatican 130, and on Folio 86 in Munich 95 and Vatican 140. Thus the only consistent witness in this instance is the Firkovich ms. 
+
+
+
+Similairity scores less than 0.1 are the majority of pairs (73\%; ~773k pairs) and may attest on a highly varied vocabulary and syntax across the tractate.
+
+%
+%\begin{figure}[H]
+%    \centering                                                                                                                                                                             \begin{tikzpicture}
+%                \node[anchor=south west, inner sep=0] (image) at (0,0){
+%    % Use 70-80% of page height for image, rest for caption
+%    \includegraphics[width=0.7\textwidth, height=0.75\textheight, keepaspectratio]{smith_waterman_simple.png}
+%    };                                                                                                                                                                                      \end{tikzpicture}                                                                                                                                                                  \vspace{0.2em}  % Small space before caption
+%	\captionsetup{font=scriptsize}
+%	\caption{%
+%	\textbf{Intra-textual Heatmap for the Vilna Gittin Tractate} }
+%    \label{fig:sw_heatmap_vilna}
+%\end{figure}
+
+
+
+
+
+\subsection{Distance dendogram analysis}
+I then leveraged the inter-textual similarities to construct for each row in the dataset a 15$\times$15 matrix pertaining to each witnesss. This allows a construction of taximetric, or phenetic dendrograms that reveal the hierarchical relations among the witnesses based on $1 - similarities = distance$, rather than shared derived errors. The similarities are derived from the SW algorithm. The branch lengths in a representative tree (section 103060021\_001\_006 [Folio 2, page 1, lines 1 to 6], Figure 2) are the square root of the distances, providing visualization proportional to textual divergence.
+
+The resulting dendrogram reveals a primary bifurcation that loosely corresponds to the major textual families but exposes significant methodological limitations when applied to the fluid nature of Rabbinic transmission. The Left Branch aggregates the 'standard' text type, culminating in the highly standardized printed editions of Venice and Vilna, which form the tightest clade in the entire tree. Surrounding this core are the Ashkenazic manuscripts Vatican 127, 130, and 140, reflecting their role as the precursors to the printed text. Notably, Munich 95, often considered a primary witness, appears as an outlier at the edge of this group. In a phenetic analysis, this distance likely reflects its unique orthography and lack of later standardization rather than a distinct genealogy — a phenetic "catch 22" where preservation of older forms is mathematically penalized as divergence.
+
+Theis result confirma that while phenetic dendrograms provide a useful "crude" overview of syntactic variation, they are mathematically incapable of representing the \emph{mouvance} and horizontal transmission characteristic of this tractate. Future analyses must therefore move beyond simple bifurcation toward Phylogenetic Networks (to visualize reticulation) and character-based cladistics (to identify shared derived errors) to accurately map these complex textual histories.
+\begin{figure}[H]
+    \centering                                                                                                                                                                             \begin{tikzpicture}
+                \node[anchor=south west, inner sep=0] (image) at (0,0){
+    % Use 70-80% of page height for image, rest for caption
+    \includegraphics[width=0.7\textwidth, height=0.75\textheight, keepaspectratio]{dendogram1.png}
+    };
+         \end{tikzpicture}                                                                                                                                                                  \vspace{0.2em}  % Small space before caption
+	 \captionsetup{font=scriptsize}
+	 \caption{%
+	    \textbf{Phenetic dendpgram analysis based on SW distance}.
+       Branch lengths are the square root of the distance obtained by SW algorithm, and are proportional to the original distance values. In the  resulting bifurcating tree, while Venice and Vilna editions are shown as having a common source, the other relations are less representative of the provenance and and types of the witnesses, which calls for a more rigorious cladistic approach; nevertheless the relationships demonstrated here are valuable in identifying crude syntactic and lexical relations among the witnesses. 
+    }
+    \label{fig:dendogram_01}
+\end{figure}    
+
+\subsection{Clustering and consensus distance trees}
+
+To identify coherent groups of related manuscript sections, I opted to utilize the multidimensional information embedded as similarity scores in each row across the witnesses; I applied two complementary clustering approaches to SW distance matrices computed across the parallel textual units: (1) HDBSCAN directly on distance matrices, and (2) deep variational autoencoders (VAEs) with KL-divergence loss to learn latent representations for clustering (Supplementary Figure 4). Results were visualized using t-SNE for dimensionality reduction to two dimensions.
+
+HDBSCAN identified 9 clusters, with the largest being Cluster 1 (379 sections), Cluster 5 (187 sections), and Cluster 7 (142 sections). In contrast, VAE-based clustering revealed 14 clusters, with different groupings: Cluster 1 (379 sections), Cluster 3 (116 sections), and Cluster 4 (142 sections) as the major groups. This discrepancy suggests the VAE's nonlinear latent space captures textual distinctions differently than direct distance-based clustering.
+
+Figure 3 visualizes HDBSCAN clusterings via t-SNE projection. While both HDBSCAN and VAEs agree on the largest cluster (Cluster 1, 379 sections), they partition the remaining sections differently, with VAE identifying more finely divided groupings (Supplementary Table 1). Examination of cluster contents reveals hierarchical structure: the clusters of both methods contain approximately 11 discernible subclusters on average. Notably, 68\% of sections within each cluster are separated by at most 5 folios, indicating strong local textual coherence (Table 1, HDBSCAN).
+
+
+\begin{figure}                                                                                                                                                                         \centering                                                                                                                                                                             \begin{tikzpicture}                                                                                                                                                                        \node[anchor=south west, inner sep=1] (image) at (0,0){                                                                                                                
+	% Use 70-80% of page height fr image, rest for caption
+	\begin{adjustbox}{trim=0 18 0 0, clip, width=\textwidth}                                                                                                                                                                                                                                                                                                                      \includegraphics[width=0.1\textwidth, height=0.2\textheight, keepaspectratio]{cluster_spectral_visualization.png}                                                                                                                                                                                                                                             \end{adjustbox}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     };                                                                                                                                                                                       
+         \begin{scope}[x={(image.south east)},y={(image.north west)}]
+            % Add labels at relative coordinates (0-1 scale)
+		 \node[fill=white, minimum size=1.5em,                                                                                                                                                    font=\bfseries\large, opacity=0.5] at (0.05, 0.9) {A};                                                                                                                       \node[draw=white, fill=white, minimum size=1.5em,
+                  font=\bfseries\large, opacity=0.5] at (0.55, 0.9) {B};
+        \end{scope}
+
+
+	\end{tikzpicture}                                                                                                                                                                  \vspace{0.2em}  % Small space before caption
+	\captionsetup{font=scriptsize}
+		\caption{%
+			\textbf{Cluster analysis of sectional distance matrices}.                                                                                                                           The $15\times15$ per-section matrices obtained by HDBSCAN had 9 clusters, the largest is cluster 1. (A) t-SNE clusters plotted according to boundaries determined by HDBSCAN. (B) Sizes of the clusters.
+    }
+    \label{fig:cluster_01}
+\end{figure}                                     
+
+
+\begin{table}[H]
+\centering
+\label{tab:cluster_stats}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{l r r r r r r r r r r r r}
+\toprule
+\textbf{L} & \textbf{Sz} & \textbf{Min} & \textbf{Max} & \textbf{Rng} & \textbf{≤3} & \textbf{≤5} & \textbf{≤10} & \textbf{≤15} & \textbf{3-5} & \textbf{5-10} & \textbf{10-15} & \textbf{>15} \\
+\midrule
+0 & 18 & 7 & 12 & 5 & 64.71 & 100.0 & 100.0 & 100.0 & 35.29 & 0.0 & 0.0 & 0.0 \\
+1 & 379 & 20 & 90 & 70 & 13.54 & 19.5 & 34.7 & 45.32 & 5.96 & 15.19 & 10.62 & 54.68 \\
+2 & 85 & 22 & 80 & 58 & 25.83 & 36.64 & 55.6 & 65.15 & 10.81 & 18.96 & 9.55 & 34.85 \\
+3 & 116 & 17 & 90 & 73 & 23.87 & 27.11 & 32.01 & 33.45 & 3.24 & 4.9 & 1.44 & 66.55 \\
+4 & 142 & 39 & 84 & 45 & 23.65 & 31.11 & 40.97 & 51.45 & 7.45 & 9.87 & 10.48 & 48.55 \\
+5 & 22 & 2 & 5 & 3 & 100.0 & 100.0 & 100.0 & 100.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+6 & 33 & 39 & 89 & 50 & 42.23 & 46.21 & 46.59 & 50.19 & 3.98 & 0.38 & 3.6 & 49.81 \\
+7 & 30 & 2 & 11 & 9 & 84.37 & 96.09 & 100.0 & 100.0 & 11.72 & 3.91 & 0.0 & 0.0 \\
+8 & 52 & 52 & 90 & 38 & 35.52 & 37.03 & 37.71 & 48.57 & 1.51 & 0.68 & 10.86 & 51.43 \\
+9 & 22 & 15 & 17 & 2 & 100.0 & 100.0 & 100.0 & 100.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+10 & 53 & 43 & 80 & 37 & 55.22 & 72.35 & 89.11 & 89.11 & 17.13 & 16.76 & 0.0 & 10.89 \\
+11 & 17 & 8 & 10 & 2 & 100.0 & 100.0 & 100.0 & 100.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+12 & 15 & 13 & 87 & 74 & 86.67 & 86.67 & 86.67 & 86.67 & 0.0 & 0.0 & 0.0 & 13.33 \\
+13 & 13 & 12 & 15 & 3 & 100.0 & 100.0 & 100.0 & 100.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+\bottomrule
+\end{tabular}
+
+    \vspace{0.2em}
+	\captionsetup{font=scriptsize}
+    \caption{%
+        \textbf{VAE cluster proximity analysis}. 
+        14 clusters as determined by VAE were analyzed for Folio proximity via pair-wise comparison of their location.
+	\textbf{L}: cluster label; \textbf{Sz}: section size; \textbf{Min}: minimal Folio seperation; \textbf{Max}: maximal Folio seperation; \textbf{Rng}: range $Max-Min$; \textbf{3, 5, 10, 15}: up to 3, 5, 10, 15 (percentage) Folio seperation, respectively; \textbf{3-5, 5-10, 10-15, \>15}: between 3-5, 5-10, 10-15, \>15 (percentage) Folio seperation, respectively.
+    }
+    \label{tab:random_cluster_sample}
+
+\end{table}
+
+
+To obtain further insights into the resulting clusters and their inner structure I created a consensus hierarchical dendogram for each of the clusters. Presented in Fiure 4 is a detailed analysis of Cluster 1, the largest identified textual family comprising 379 sections, which serves as a representative case study for the stability of the dominant tradition. 
+
+Panel A displays the consensus hierarchical dendrogram, revealing a primary bifurcation that separates the highly cohesive 'standard' lineage—uniting the widely circulated printed editions (Vilna, Venice, Soncino) with Ashkenazic manuscripts like Munich 95 and Vatican 140 — from a more disparate secondary branch containing the Italian prints (Ferrara, Bologna) alongside divergent Sephardic and Oriental witnesses (e.g., JTS Rab 23, CUL T-S fragments). Complementing this, Panel B presents the reordered Smith-Waterman similarity matrix, where the majority of 'standard' lineage manifests as a dense, high-similarity block (yellow), visually contrasting with the darker, lower-similarity regions of the fragmented traditions, thereby illustrating the varying degrees of textual \emph{mouvance} within a single tractate cluster.
+
+\begin{figure}[H]%[htbp]
+    \centering
+	\begin{tikzpicture}
+		\node[anchor=south west, inner sep=0] (image) at (0,0){                                                           
+    \includegraphics[width=\textwidth, height=0.658\textheight, keepaspectratio]{cluster_1_dendrogram.png}
+    };
+         \begin{scope}[x={(image.south east)},y={(image.north west)}]
+            % Add labels at relative coordinates (0-1 scale)
+            \node[fill=white, minimum size=1.5em,
+                  font=\bfseries\large, opacity=1] at (0.05, 0.9) {A};
+            \node[draw=white, fill=white, minimum size=1.5em,
+                  font=\bfseries\large, opacity=1] at (0.55, 0.9) {B};
+	 \end{scope}
+    \end{tikzpicture}
+    \vspace{0.2em}  % Small space before caption                                                                       
+	\captionsetup{font=scriptsize}
+    \caption{%                                                                                                         
+    \textbf{Cluster 1 analysis}. (A) Consensus hierarchical dendrogram of the largest textual family (379 sections), revealing a primary split between the cohesive 'standard' lineage (Vilna, Venice, Soncino) and a disparate secondary branch of Italian and Oriental witnesses. (B) Reordered Smith-Waterman similarity matrix, where the dense high-similarity block (yellow) visualizes the internal stability of the standard tradition compared to the fragmented connections of other manuscripts.                                                        
+        }
+    \label{fig:cluster-dendo-analysis}
+\end{figure}  
+
+ 
+
+\section{Discussion}
+
+This work aims to provide an exploratory dissection of the Gittin tractate in light of various witnesses; prints and mss including Geniza fragments are layed side by side, aligned and evaluated qualitatively and quantitatively. Providing a mean to measure syntactic and lexical differences, an ensemble of natural language processing (NLP) tools, some adapted from bioinformatics, emphasize nuances which may be often overlooked. A closer inspection that leverages the quantified similarity across the sections also sheds light onto their phenetic organization in terms of hierarchical distances, albeit the witnesses do not organize neatly into the expected provenance groups (Oriental, Sephardic, and Ashkenazic). This highlights the necessity of moving beyond distance-based phenetics toward cladistic and network-based prospects. An high level view of the intra- and inter-textual relationships then reveals the existence of 'islets' of text reuse - mainly along the duagonal; naturaly, as common phrase are often 'leaked' into adjacent sections, whereas the degree of reuse at more distance locations can hint of how varied are the vocabulary and syntax used. 
+
+%A closer inspection that leverages the quantified similarity across the sections also sheds light into their phenetic organization in terms of hierarchical distances. It reveals that the manuscripts do not organize neatly into the expected provenance groups (Oriental, Sephardic, and Ashkenazic). This misalignment highlights the necessity of moving beyond distance-based phenetics toward cladistic and network-based prospects.
+
+The 'islets' of text reuse and the failure of the bifurcating tree to capture the mixed nature of the Vilna edition suggest that future stemmatology in this domain need not rely on the assumption of pure vertical transmission. To resolve the Bédier paradox observed in Section 2.3, subsequent analyses should employ Phylogenetic Networks. Unlike the dendrogram in Figure 2, a network graph can visualize reticulations - closed loops that explicitly represent 'contamination' or the merging of sources—thereby correctly mapping the Vilna edition as a hybrid of the Italian and Ashkenazic branches rather than a pure descendant of one. Furthermore, shifting from overall similarity to character-based cladistics (identifying shared derived errors) will be instrumental in distinguishing between coincidentally similar spellings and true genealogical relationships, ensuring that primary witnesses like Munich 95 are not mischaracterized as outliers due to their unique orthography.
+
+%In this regard, the mss did not organized neatly into groups as expected by their provenance and textual families (Oriental, Sephardic, and Ashkenazic) nor by their classification to handwritten or printed editions. Nevertheless, the hierarchical groups revealed by this analysis testifies on their relatedness by means of algnment distances, which is an interesting aspect on its own. 
+
+The divergent cluster counts from HDBSCAN (9 clusters) and VAE (14 clusters) provide a compelling case study in how methodological choices shape our perception of textual organization. HDBSCAN, operating directly on distance matrices, identifies density-based groupings that correspond to the most prominent textual "cores"—the 379-section Cluster 1 being the most obvious example of a stable, dominant tradition. In contrast, the VAE's nonlinear latent space captures subtler distinctions, revealing additional clusters (such as the 116-section Cluster 3) that may correspond to finer redactional layers, geographical sub-traditions, or scribal schools. 
+
+The global dendrogram (Figure 2) and the cluster-specific tree (Figure 4) reveal a fundamental contradiction regarding textual allegiance. While the global view classifies the Soncino print as an outlier and Vatican 127 as a core 'standard' witness, the cluster-specific analysis reverses this; Soncino integrates into the standard lineage, while Vatican 127 shifts to a divergent branch. This inversion suggests that the 'standard' text (Vilna/Venice) is actually a hybrid of different traditions — a complexity that the global average obscures.
+
+This discrepancy is not merely algorithmic but reflects a fundamental philological insight: textual families are not monolithic entities but exist on a continuum from broad traditions to micro-variants. The fact that both methods consistently identify Cluster 1 suggests a robust core tradition — likely considered as the standard text — while the additional clusters from VAE may represent the kind of localized mouvance that Zumthor described. Notably, the strong Folio proximity within clusters indicates that textual fluidity often difuses locally, with variants and redactions clustered in physical proximity - a finding that aligns with the observed 'islets' of text reuse along the diagonal of intra-textual heatmaps.
+%prodriven by the Smith-Waterman algorithm's zero-restart capability, which attempts to salvage local matches in the absence of global coherence. Conversely, the lexical-only algorithms (such as Bag-of-Words and Statistical matching) remain relatively robust as the vocabulary inventory is preserved; however, they exhibit a partial decline at higher entropies (100\% scrambling). This reveals a methodological nuance: sliding-window N-gram extraction inadvertently captures cross-word character adjacencies (e.g., space + prefix).
+
+This study demonstrates how computational methods can serve as a bridge between competing philological traditions. The Lachmannian search for archetypes and the Bédier-inspired focus on individual manuscripts are not mutually exclusive but represent different scales of analysis. Our alignment algorithms and similarity metrics operate at the Lachmannian level of variant detection, while our clustering approaches and heatmap visualizations honor the Bédier principle of manuscript integrity by treating each witness as a complete textual ecosystem.
+
+The New Philology's emphasis on mouvance finds quantitative expression in our measures of textual fluidity: the range of similarity scores, the density of off-diagonal text reuse, and the divergent cluster counts from different algorithms all provide measurable parameters for the 'instability' that Zumthor theorized. Rather than choosing between these paradigms, computational philology allows us to operationalize them simultaneously, creating a more nuanced model of textual transmission that accounts for both vertical inheritance and horizontal exchange.
+
+
+\section{Conclusions and Prospects}
+This analysis of the Gittin tractate has relied on computational methods to shed light into the complex transmission history of the Babylonian Gittin tractate. By applying a suite of algorithms—from pairwise alignment and heatmap visualization to density-based and latent-space clustering, we have quantified textual variation across 15 witnesses, revealing patterns that would be difficult to discern through traditional close reading alone.
+
+Key findings indicate that (1) the Vilna edition (and indeed most witnesses examined), though standardized, shows clear evidence of hybrid origins that cannot be captured in bifurcating trees; (2) textual reuse operates primarily locally (within 5 folios) but with significant long-distance parallels that suggest formulaic composition; (3) different clustering methods yield different but complementary views of textual organization, with HDBSCAN capturing density-based families and VAE revealing finer structural distinctions; and (4) phenetic dendrograms provide useful overviews but must be supplemented with network models and character-based analyses to avoid methodological artifacts.
+
+Looking forward, this work establishes a foundation for more progressive stemmatological research. Immediate next steps include implementing phylogenetic networks to visualize contamination and hybridization, developing character-based cladistic analyses to identify shared derived errors, expanding the corpus to include additional tractates to test the generalizability of these patterns, and optionally integrating paleographic and codicological data to correlate textual variation with material features.
+
+Ultimately, this computational approach does not replace traditional philological expertise but enhances it, providing scholars with new tools to navigate the rich complexity of Talmudic transmission. By making visible the patterns of \emph{mouvance} that have shaped these texts for centuries, we move closer to understanding not just what the Talmud says, but how it came to be - a question of profound importance for Jewish studies and the broader history of textual transmission.
+
+\newpage
+\section{Materials and Methods}
+
+\subsection{Data}
+
+The data is comprised of a corpus of 15 manuscript witnesses, of the Gittin tractate, which consists of 90 Folios (leaves, or Folio \texthebrew{דף} (singular), or Dapim \texthebrew{דפים} (plural)), starting at Folio 2, with \emph{recto} (\emph{a} side) and \emph{verso} (\emph{b} side) for each Folio. 
+
+Our corpus consists of five printed-Vilna (1880s; mixed Italian/Ashkenazic tradition), Ferrara (1550s; Italian), Venice (1520s; Italian), Bologna (1488; Italian), and Soncino (1488; Italian)-and ten handwritten mss: Firkovich (10-11th century), Oxford 368 (1367), JTS: Rab 23 (13-14th century, Sephardic, Spain), Vatican 140, Vatican 130, Vatican 127 (13-14th century; Ashkenazic, Germany), and Munich 95 (1342; Ashkenazic, France), including also the Cairo Geniza fragments CUL: T-S A 78 and 90 (10-11th centuries; Oriental, Egypt), and Oxford: Heb. f. 56/90-95 (13-14th century; Oriental, Egypt). These were divided into sections and rearranged according to the Vilna Press edition. 
+
+The sections were encoded as a numerical string 103060861\_011\_019 according to the following scheme \{1 = Babylonian,2 = Palestinian Talmud\}\{XX = Seder, or Order in Mishna\}\{XX = Number of tractate within the Seder\}\{XXX = Folio number\}\{X = Page or Amud number (1 or 2)\}\_\{XXX = Beginning at line\}\_\{XXX = Ending at line\}, so for example, 103060861\_011\_019 means \{1 = Babylonian Talmud\}\{03 = Nashim order\}\{06 = 6th tractate inside Nashim order = Gittin tractate\}\{086 = Folio 86 (or \texthebrew{פו})\}\{1 = Page 1\}\_\{011 = Line 11\}\_\{019 = Line 19\}. Occasionaly, when two sectiones from different Folio or Page are concatenetaed together, they are encoded with a dash ("-") between the Folio or page, for example: 103060662\_043\_047-103060671\_001\_005.  Whenever a section contained a single line, and/or it had a juxtaposing row id with the consecutive line, this section was merged with the previous line. The mss were transcribed as part of the Hakhi Garsinan project \citep{hgarsinan}. Sections had on average 50 words, 3 lines, and 250 characters.
+
+\subsection{Alignment and Similarity Scores}
+
+\subsubsection{Smith-Waterman}
+This algorithm is adapted from sequence alignment in genetics. A score matrix and a trace matrix with shapes $(n+1)\times(m+1)$ where $n$, $m$ are the number of characters for the compared sequences are initialized with zeroes. Match score, mismatch, and gap penalties are determined ahead of filling up the matrices. The scoring matrix begins at the top left cell which is always initialized to 0. Then it moves left to right, and checks if Sequence $A[i-1] =$ Sequence $B[j-1]$, then three directions are checked: up, left, and (upward) diagonal; it adds the match/mismatch score to the diagonal, and the up and left directions are considered gaps and thus are deducted by the gap penalty before being compared via $\max(0, \text{diagonal}, \text{up}, \text{left})$. The maximum value among the backward directions is chosen at the current cells. 
+
+Notably, a negative value is initialized to 0 in the score matrix - a value that is also passed out to the trace matrix; this trace matrix has 3 values the record the direction chosen: 1 for diagonal, 2, fpr up, and 3 for left. A backtrace that at last determines the alignment begins at the trace matrix according to the maximum score obtained by the score matrix - then the trace follows the decoded directions and inserts gaps whenever an up or a left direction is present, and a match whenever the diagonal is ascribed. 
+
+Finally, to obtain the reported alignment score we use:  
+
+\[
+	\text{similarity} = \frac{M}{M + X + G}
+\]
+where \(M\) represents matches, \(X\) mismatches, and \(G\) gaps. These parameters took the values of 2, -2, and -1, respectively, in this study. Further, to adapt for Hebrew text, final letter form matches received a matching score of 1.5.
+%\subsubsection{Needleman-Wunsch}
+%While sharing the fundamental dynamic programming architecture with Smith-Waterman, the Needleman-Wunsch (NW) algorithm is designed for \textit{global alignment}, ensuring the optimization spans the entire length of both sequences. Unlike the local alignment approach, the $(n+1)\times(m+1)$ score matrix is not strictly initialized with zeroes. Instead, the first row and column are initialized with cumulative gap penalties to penalize misalignment at the boundaries:
+%$$ M_{i,0} = i \times G \quad \text{and} \quad M_{0,j} = j \times G $$
+%where $G$ represents the gap penalty.
+
+%During the matrix fill stage, the key distinction is the absence of the 'zero restart' rule utilized in SW. The value for the current cell is calculated strictly as:
+%$$ M_{i,j} = \max(\text{Diagonal}, \text{Up}, \text{Left}) $$
+%This allows negative scores to propagate through the matrix, reflecting the overall cost of aligning dissimilar regions. Consequently, the backtrace procedure does not begin at the cell with the highest global score, but strictly at the bottom-right terminal cell $(n, m)$, tracing back to the origin $(0,0)$ to enforce a complete alignment of both input texts.
+\subsubsection{Needleman-Wunsch}
+This algorithm is adapted for global sequence alignment. A score matrix and a trace matrix with shapes $(n+1)\times(m+1)$ are initialized. Unlike local alignment, the first row and column are filled with cumulative gap penalties ($i + gap$ and $j + gap$, respectively) rather than zeroes.
+
+The scoring matrix moves left to right. If Sequence $A[i-1]=$ Sequence $B[j-1]$, three directions are checked: up, left, and diagonal. The match/mismatch score is added to the diagonal, while up and left are deducted by the gap penalty. The current cell is determined by $\max(\text{diagonal}, \text{up}, \text{left})$.
+
+Notably, negative values are preserved rather than initialized to 0. The backtrace begins strictly at the bottom-right cell $(n, m)$ and follows the directional trace to the origin $(0,0)$ to ensure full alignment. The similarity score is calculated in the same way as it is for SW.
+
+\subsubsection{Gestalt Pattern Similarity}
+
+Gestalt pattern similarity was computed using Python's \texttt{difflib.SequenceMatcher} \cite{python-difflib}, which implements the Ratcliff-Obershelp algorithm to find the longest common subsequence. The similarity score is:
+
+\[
+\text{similarity} = \frac{2 \times M}{T_1 + T_2}
+\]
+
+where \(M\) is the total matching characters and \(T_1, T_2\) are text lengths. Texts were cleaned identically to other algorithms (removing non-Hebrew characters, normalizing whitespace).
+Whenever the Gestalt score is very low (<0.3), it usually implies ignificant character-level noise (abbreviations, spelling variants)
+%\textbf{Interpretation of Low Scores:} Gestalt similarity is uniquely sensitive to character-level disruptions. Low scores alongside high scores from other algorithms indicate:
+%
+%\begin{itemize}
+%    \item \textbf{Bag-of-words high, Gestalt low:} Vocabulary preserved but word order altered
+%    \item \textbf{Needleman-Wunsch high, Gestalt low:} Global structure intact but orthographic variations present
+%    \item \textbf{Gestalt very low (<0.3):} Significant character-level noise (abbreviations, spelling variants)
+%\end{itemize}
+%
+Thus, Gestalt serves as a \emph{noise detector}, highlighting manuscripts with lexical fidelity but scribal character-level variations that other methods overlook.
+%\subsubsection{Fuzzy String Matching}
+%To account for orthographic variations, abbreviations, and common scribal errors in Hebrew manuscripts, fuzzy string matching was employed. The \texttt{fixed\_fuzzy\_word\_similarity} function first tokenizes texts into Hebrew words, then identifies exact lexical matches. It subsequently calculates the Gestalt Pattern Matching ratio using Python's \texttt{difflib.SequenceMatcher} \cite{python-difflib} for remaining tokens above a threshold (default 0.7). The final similarity is reported as the harmonic mean (F1 score) of matches from both text directions. This two-stage approach balances precision from exact matches with the flexibility to capture morphological variants, which is crucial for analyzing rabbinic texts where minor spelling differences are frequent.
+%
+%\subsubsection{N-gram and Bag of Words N-gram}
+%N-gram models capture local character and word patterns to assess textual similarity. A character-based 3-gram Jaccard similarity (\texttt{ngram\_similarity}) compares the overlap of three-character sequences, effectively identifying shared substrings and common phrasing. For a more syntactic and order-insensitive analysis, three bag-of-ngram cosine similarity metrics were implemented: \textbf{Bag-of-Words}, \textbf{Bag-of-Character-Ngrams}, and \textbf{Bag-of-Word-Bigrams}. These models treat texts as unordered collections (or "bags") of their constituent tokens (words, character n-grams, or word pairs) \cite{Jurafsky2009}. The cosine similarity of their frequency vectors provides a measure of lexical overlap that is robust to word order variation, helping distinguish between vocabulary similarity and structural alignment.
+%
+%\subsubsection{Statistical Matching}
+%A composite statistical similarity score (\texttt{statistical\_similarity}) was computed by combining cosine similarity on frequency vectors of character bigrams and trigrams, weighted at 60\% and 40\%, respectively. This method, adapted from techniques common in authorship attribution and stylometry \cite{Eder2016}, creates a profile based on the prevalence of short character sequences. It is sensitive to the habitual scribal "fingerprint" or stylistic consistency within a manuscript tradition, independent of specific word choices.
+%
+%\subsubsection{Jaccard Similarity}
+%Jaccard similarity was used in a sliding window analysis (\texttt{visualize\_alignment\_with\_scores\_simple}) to track local consensus. For non-overlapping 50-character windows across the texts, the Jaccard index \( J(A,B) = |A \cap B| / |A \cup B| \) was calculated on sets of Hebrew words. This provides a fine-grained, position-aware view of textual agreement, highlighting regions of high fidelity or significant divergence in the transmission chain.
+%
+%
+\subsection{Clustering}
+
+\subsubsection{Hierarchical Clustering}
+Hierarchical clustering was applied to the matrix of pairwise similarity scores generated by the SW algorithm. Using an average linkage method from python's \texttt{scipy:dendogram} package, this builds a tree structure (dendrogram) that visually represents the nested relationships between manuscripts. Manuscripts with higher overall similarity across all metrics cluster together at lower heights, suggesting a closer genealogical or textual affinity.
+
+\subsubsection{HDBSCAN}
+HDBSCAN (Hierarchical Density-Based Spatial Clustering of Applications with Noise) \cite{McInnes2017} was implemented using the \texttt{hdbscan} Python library version 0.8.28 \cite{McInnes2017software}. This library provides an optimized implementation of the HDBSCAN* algorithm, which extends DBSCAN to produce a hierarchical clustering structure. The algorithm was evaluated for its ability to identify clusters of varying density and automatically label outliers—a critical feature for manuscript analysis where textual traditions may form distinct, dense groups (clear lineages) while fragmentary or highly eclectic manuscripts appear as noise points. Key parameters included \texttt{min\_cluster\_size=9} ($max(5, 997 // 100) = max(5, 9) = 9$) to define the smallest grouping considered a valid cluster, \texttt{min\_samples=9}, to control the algorithm's sensitivity to density variations, allowing for the identification of both broad textual families and finer subgroups within the manuscript corpus, \texttt{metric='euclidean'}, and \texttt{cluster\_selection\_method='eom'} for excess of mass method.
+
+\subsubsection{Variational autoencoder}
+A Variational Autoencoder (VAE) with Kullback-Leibler (KL) divergence regularization was implemented for non-linear dimensionality reduction and manifold learning. The VAE consists of an encoder network that maps the high-dimensional similarity feature vector \(\mathbf{x}\) to parameters of a latent Gaussian distribution (\( \mu \) and \( \sigma \)), and a decoder network that reconstructs the input from latent samples \( \mathbf{z} \sim \mathcal{N}(\mu, \sigma^2) \). The loss function combines reconstruction loss (left term) with KL divergence (right term):
+\[
+\mathcal{L}(\theta, \phi; \mathbf{x}) = \mathbb{E}_{q_\phi(\mathbf{z}|\mathbf{x})}[\log p_\theta(\mathbf{x}|\mathbf{z})] - \beta \cdot D_{KL}(q_\phi(\mathbf{z}|\mathbf{x}) \parallel p(\mathbf{z}))
+\]
+where \( \beta \) controls the strength of the KL regularization term, encouraging the learned latent space to follow a continuous, structured prior distribution \cite{Kingma2013}. This architecture learns a dense, continuous latent representation that can reveal non-linear relationships and smooth interpolations between manuscript traditions.
+The architecture for this network consisted of 7 latent layers: \texttt{input\_dim = 105}, \texttt{hidden\_dims = [256, 128, 64]} (for both encoder and decoder), and a bottleneck layer with 16 neurons \texttt{latent\_dim = 16}. It was trained for 30 epochs with AdamW optimizer, batch size of 64, and a $1^{-03}$ learning rate. 
+\subsubsection{t-SNE}
+To visualize the high-dimensional clustering structure, we employed t-Distributed Stochastic Neighbor Embedding (t-SNE), a non-linear dimensionality reduction technique well-suited for visualizing high-dimensional datasets. I applied t-SNE to the latent space representations ($z$) generated by the VAE. The algorithm constructs a probability distribution over pairs of high-dimensional objects and a similar distribution over the low-dimensional points, minimizing the Kullback-Leibler divergence between the two. This allows us to project the complex, 15-dimensional manuscript relationships into a 2D plane (Figure S5), making the "micro-families" and outlier clusters visually interpretable while preserving local neighborhood structures that linear methods like PCA often obscure. The python \texttt{sklearn.manifold} package \texttt{TSNE} was used for this purpose.
+
+\subsubsection{Validation Metrics}
+To quantitatively evaluate and compare the results of different clustering approaches, three internal validation metrics were used:
+%\begin{itemize}
+%	\item \textbf{Silhouette Score:} Measures how similar an object is to its own cluster compared to other clusters, with a range from -1 to 1.
+%    \item \textbf{Davies-Bouldin Index:} Evaluates the average similarity ratio of each cluster with its most similar cluster, where lower values indicate better separation.
+%    \item \textbf{Calinski-Harabasz Index:} Assesses the ratio of between-cluster dispersion to within-cluster dispersion, where a higher score signifies better-defined clusters.
+%\end{itemize}
+The \texttt{sklearn.metrics} packages \texttt{silhouette\_score} (ranges from -1 to 1, higher is better), \texttt{davies\_bouldin\_score} (lower is better), 
+and \texttt{calinski\_harabasz\_score} (higher is better) were used.
+%\bibliographystyle{apalike}
+\bibliography{ref}
+
+\newpage
+\appendix
+\section{Supplementary Materials}
+
+
+\subsection{Supplementary Figures}
+\setcounter{figure}{0}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+
+
+%\begin{figure}[H]
+%    \centering
+%        \begin{tikzpicture}
+%                \node[anchor=south west, inner sep=0] (image) at (0,0){
+%    % Use 70-80% of page height for image, rest for caption
+%    \includegraphics[width=0.7\textwidth, height=0.75\textheight, keepaspectratio]{msa1.pdf}
+%    };
+%         \end{tikzpicture}
+%         \vspace{0.2em}  % Small space before caption
+%        \captionsetup{font=scriptsize}
+%        \caption{%
+%        \textbf{Intra-textual Heatmap for the Vilna Gittin Tractate} }
+%    \label{fig:sw_heatmap_vilna}
+%\end{figure}
+%
+%
+%\begin{figure}[H]
+%    \centering
+%        \begin{tikzpicture}
+%                \node[anchor=south west, inner sep=0] (image) at (0,0){
+%    % Use 70-80% of page height for image, rest for caption
+%    \includegraphics[width=0.7\textwidth, height=0.75\textheight, keepaspectratio]{msa2.pdf}
+%    };
+%         \end{tikzpicture}
+%         \vspace{0.2em}  % Small space before caption                                                                                                                                      \captionsetup{font=scriptsize}
+%        \caption{%
+%        \textbf{Intra-textual Heatmap for the Vilna Gittin Tractate} }
+%    \label{fig:sw_heatmap_vilna}
+%\end{figure}
+%
+%
+
+
+
+
+%\begin{figure}[H]
+%    \centering
+%    \begin{tikzpicture}
+%        % First image with cropping
+%        \node[anchor=south west, inner sep=0] (image1) at (0,0){
+%
+%		 \begin{adjustbox}{trim=0 10 10 20, clip, width=\textwidth}
+%            \includegraphics[width=0.45\textwidth, height=0.4\textheight, 
+%                            keepaspectratio, viewport=0 0 10 10]{msa1.pdf} % Adjust viewport as needed
+%        
+%		 \end{adjustbox}
+%		    };
+%
+%        
+%        % Second image with cropping, placed to the right
+%        \node[anchor=south west, inner sep=0] (image2) at (0.48\textwidth,0){
+%            \includegraphics[width=0.45\textwidth, height=0.7\textheight, 
+%                            keepaspectratio, viewport=50 50 450 550]{msa2.pdf} % Adjust viewport as needed
+%        };
+%    \end{tikzpicture}
+%    
+%    \vspace{0.2em}
+%    \captionsetup{font=scriptsize}
+%    \caption{%
+%        \textbf{Intra-textual Heatmaps for the Vilna Gittin Tractate.} 
+%        \textbf{(Left)} Text reuse patterns showing similarity scores higher than 0.7 concentrated near the diagonal, 
+%        indicating formulaic phrase repetition in consecutive lines. 
+%        \textbf{(Right)} Off-diagonal similarity regions revealing text reuse in distant sections of the tractate, 
+%        suggesting broader patterns of phrase recycling across different \emph{sugiyot}.
+%    }
+%    \label{fig:sw_heatmap_vilna_comparison}
+%\end{figure}
+%
+
+
+
+
+\begin{figure}[htbp]
+    \centering
+
+
+        \begin{tikzpicture}
+                \node[anchor=south west, inner sep=0] (image) at (0,0){
+    % Use 70-80% of page height for image, rest for caption
+    \includegraphics[width=\textwidth, height=0.75\textheight, keepaspectratio]{multi_algorithm_word_scrambled_20percent_02/103060021_007_015_Venice_vs_Pirkowitz187.pdf}
+    };
+
+
+         \begin{scope}[x={(image.south east)},y={(image.north west)}]
+            % Add labels at relative coordinates (0-1 scale)
+            \node[fill=white, minimum size=1.5em,
+                  font=\bfseries\large, opacity=1] at (0.05, 0.9) {A};
+            \node[draw=white, fill=white, minimum size=1.5em,
+                  font=\bfseries\large, opacity=1] at (0.05, 0.7) {B};
+            \node[draw=white, fill=white, minimum size=1.5em,
+                  font=\bfseries\large, opacity=1] at (0.05, 0.45) {D};
+
+            \node[draw=white, fill=white, minimum size=1.5em,
+                  font=\bfseries\large, opacity=1] at (0.05, 0.15) {E};
+            \node[draw=white, fill=white, minimum size=1.5em,
+                  font=\bfseries\large, opacity=1] at (0.55, 0.7) {C};
+            % OR without circles
+            % \node[fill=white, rounded corners=3pt, font=\bfseries\large,
+            %       inner sep=3pt, opacity=0.8] at (0.15,0.85) {\textbf{A}};
+        \end{scope}
+    \end{tikzpicture}
+    \vspace{0.2em}  % Small space before caption
+	\captionsetup{font=scriptsize}
+    \caption{%
+                \textbf{Pairwise alignment of section 103060021\_007\_015 at 20\% at word scrambling}.
+         An overview of a single section of the Gittin tractate between the witnesses Venice (Bomberg edition, printed) and Firkovich 187 (handwritten, 10-11th centuries).                 \textbf{(A)} Comparison of various metrics of similarity between the witnesses; barplot, from left to right: SW, NW (local and global alignments, respectively; conserve both syntactical and lexical structures), Gestalt algorithm (syn. and lex. conserved), fuzzy word alignemnt (lex. only), 3-gram matching (syn. and lex.), statistical matching (2- and 3-gram based with cosine similarity; lex only), bag-of-words 3-gram (syn. and lex.), and bag-of-char 3-gram (lex. only).
+        \textbf{(B)} Heatmaps for NW (blue) and SW (orange)                                                                                                                                \textbf{(C)} SW and NW matches, mismatches, and gaps counts                                                                                                                        \textbf{(D)} Left: the compared sections side-by-side, right: the best matching segment as decided by SW restart cell                                                              \textbf{(E)} Left: Jaccard similairty continous (non-overlapping 50-char windows) scores.
+	}
+    \label{fig:supFig1}
+\end{figure}
+
+
+
+
+
+\begin{figure}[htbp]
+    \centering
+
+
+        \begin{tikzpicture}
+                \node[anchor=south west, inner sep=0] (image) at (0,0){
+    % Use 70-80% of page height for image, rest for caption
+    \includegraphics[width=\textwidth, height=0.75\textheight, keepaspectratio]{multi_algorithm_word_scrambled_40percent_02/103060021_007_015_Venice_vs_Pirkowitz187.pdf}
+    };
+
+
+         \begin{scope}[x={(image.south east)},y={(image.north west)}]
+            % Add labels at relative coordinates (0-1 scale)
+            \node[fill=white, minimum size=1.5em,
+                  font=\bfseries\large, opacity=0.5] at (0.05, 0.9) {A};
+            \node[draw=white, fill=white, minimum size=1.5em,
+                  font=\bfseries\large, opacity=0.5] at (0.05, 0.7) {B};
+            \node[draw=white, fill=white, minimum size=1.5em,
+                  font=\bfseries\large, opacity=0.5] at (0.05, 0.45) {D};
+
+            \node[draw=white, fill=white, minimum size=1.5em,
+                  font=\bfseries\large, opacity=0.5] at (0.05, 0.15) {E};
+            \node[draw=white, fill=white, minimum size=1.5em,
+                  font=\bfseries\large, opacity=0.5] at (0.55, 0.7) {C};
+            % OR without circles
+            % \node[fill=white, rounded corners=3pt, font=\bfseries\large,
+            %       inner sep=3pt, opacity=0.8] at (0.15,0.85) {\textbf{A}};
+        \end{scope}
+    \end{tikzpicture}
+    \vspace{0.2em}  % Small space before caption
+	\captionsetup{font=scriptsize}
+    \caption{%
+              \textbf{Pairwise alignment of section 103060021\_007\_015 at 40\% word scrambling}.
+         An overview of a single section of the Gittin tractate between the witnesses Venice (Bomberg edition, printed) and Firkovich 187 (handwritten, 10-11th centuries).                 \textbf{(A)} Comparison of various metrics of similarity between the witnesses; barplot, from left to right: SW, NW (local and global alignments, respectively; conserve both syntactical and lexical structures), Gestalt algorithm (syn. and lex. conserved), fuzzy word alignemnt (lex. only), 3-gram matching (syn. and lex.), statistical matching (2- and 3-gram based with cosine similarity; lex only), bag-of-words 3-gram (syn. and lex.), and bag-of-char 3-gram (lex. only).
+        \textbf{(B)} Heatmaps for NW (blue) and SW (orange)                                                                                                                                \textbf{(C)} SW and NW matches, mismatches, and gaps counts                                                                                                                        \textbf{(D)} Left: the compared sections side-by-side, right: the best matching segment as decided by SW restart cell                                                              \textbf{(E)} Left: Jaccard similairty continous (non-overlapping 50-char windows) scores. 
+    }
+    \label{fig:supFig2}
+\end{figure}
+
+
+
+
+
+
+
+
+
+\begin{figure}[htbp]
+    \centering
+
+
+        \begin{tikzpicture}
+                \node[anchor=south west, inner sep=0] (image) at (0,0){
+    % Use 70-80% of page height for image, rest for caption
+    \includegraphics[width=\textwidth, height=0.75\textheight, keepaspectratio]{multi_algorithm_word_scrambled_100percent_03/103060021_007_015_Venice_vs_Firkovich187.pdf}
+    };
+
+
+         \begin{scope}[x={(image.south east)},y={(image.north west)}]
+            % Add labels at relative coordinates (0-1 scale)
+            \node[fill=white, minimum size=1.5em,
+                  font=\bfseries\large, opacity=0.5] at (0.05, 0.9) {A};
+            \node[draw=white, fill=white, minimum size=1.5em,
+                  font=\bfseries\large, opacity=0.5] at (0.05, 0.7) {B};
+            \node[draw=white, fill=white, minimum size=1.5em,
+                  font=\bfseries\large, opacity=0.5] at (0.05, 0.45) {D};
+
+            \node[draw=white, fill=white, minimum size=1.5em,
+                  font=\bfseries\large, opacity=0.5] at (0.05, 0.15) {E};
+            \node[draw=white, fill=white, minimum size=1.5em,
+                  font=\bfseries\large, opacity=0.5] at (0.55, 0.7) {C};
+            % OR without circles
+            % \node[fill=white, rounded corners=3pt, font=\bfseries\large,
+            %       inner sep=3pt, opacity=0.8] at (0.15,0.85) {\textbf{A}};
+        \end{scope}
+    \end{tikzpicture}
+    \vspace{0.2em}  % Small space before caption
+	\captionsetup{font=scriptsize}
+    \caption{%
+        \textbf{Pairwise alignment of section 103060021\_007\_015 at 100\% word scrambling}.
+        \textbf{(B)} Heatmaps for NW (blue) and SW (orange)                                                                                                                                \textbf{(C)} SW and NW matches, mismatches, and gaps counts                                                                                                                        \textbf{(D)} Left: the compared sections side-by-side, right: the best matching segment as decided by SW restart cell                                                              \textbf{(E)} Left: Jaccard similairty continous (non-overlapping 50-char windows) scores.
+	Notably the syntactic/lexical aware algorithms - SW, NW, Gestalt, and 3-gram - have significantly dropped due to the 100\% word position scrambling, whereas the lexical only algorithms - fuzzy word, statistical, and bag-of-char algorithms have been only slightly reduced. Note also the multiple diagonals in SW heatmap which attests to multiple retart (0 score) alignments.  
+    }
+    \label{fig:supFig3}
+\end{figure}
+
+
+\begin{figure}[htbp]
+    \centering                                                                                                                                                                             \begin{tikzpicture}                                                                                                                                                                        \node[anchor=south west, inner sep=0] (image) at (0,0){
+    % Use 70-80% of page height for image, rest for caption
+    \includegraphics[width=0.7\textwidth, height=0.75\textheight, keepaspectratio]{smith_waterman_simple.png}
+    };                                                                                                                                                                                      \end{tikzpicture}                                                                                                                                                                  \vspace{0.2em}  % Small space before caption
+        \captionsetup{font=scriptsize}
+        \caption{%
+        \textbf{Intra-textual Heatmap for the Vilna Gittin Tractate} }
+    \label{fig:supFig3.5}
+\end{figure} 
+
+
+\begin{figure}[htbp]
+    \centering
+
+
+        \begin{tikzpicture}
+                \node[anchor=south west, inner sep=0] (image) at (0,0){
+    % Use 70-80% of page height for image, rest for caption
+    \includegraphics[width=\textwidth, height=0.75\textheight, keepaspectratio]{vae_training_loss.png}
+    };
+
+
+         \begin{scope}[x={(image.south east)},y={(image.north west)}]
+        \end{scope}
+    \end{tikzpicture}
+    \vspace{0.2em}  % Small space before caption
+	\captionsetup{font=scriptsize}
+    \caption{%
+	    \textbf{Variational Autoencoder (VAE) Training Convergence}. 
+	    A plot of the total loss function (combining reconstruction loss and KL-divergence) over 100 training epochs. The sharp initial decline followed by a stabilization around epoch 40 indicates that the model successfully converged and learned a stable latent representation of the manuscript similarity matrices .
+    }
+    \label{fig:supFig4}
+\end{figure}
+
+
+
+\begin{figure}[htbp]
+    \centering
+
+
+        \begin{tikzpicture}
+                \node[anchor=south west, inner sep=0] (image) at (0,0){
+    % Use 70-80% of page height for image, rest for caption
+			\begin{adjustbox}{trim=0 100 100 20, clip, width=\textwidth}
+    \includegraphics[width=\textwidth, height=0.45\textheight, keepaspectratio]{deep_clustering_visualization}
+    
+			\end{adjustbox}
+		};
+         \begin{scope}[x={(image.south east)},y={(image.north west)}]
+        \end{scope}
+    \end{tikzpicture}
+    \vspace{0.2em}  % Small space before caption
+        \captionsetup{font=scriptsize}
+    \caption{%
+            \textbf{VAE Latent Space Clustering and Internal Structure}. 
+	    Analysis of the 14 clusters identified by the VAE model. Top Left and Right: 2D projections of the latent space (visualized via t-SNE) showing the separation of manuscript sections into distinct groupings. Top Middle: Distribution of cluster sizes, identifying Cluster 1 (C1) as the dominant group with 379 matrices, followed by Cluster 4 (C4, 142) and Cluster 3 (C3, 116). Bottom: Representative similarity matrices for three specific clusters (C0, C1, C2). Note the solid yellow block in C1 (middle), representing the high internal coherence of the standard textual tradition, compared to the varying patterns in C0 and C2.
+    }
+    \label{fig:supFig4}
+\end{figure}
+
+
+
+
+
+
+\begin{figure}[htbp]
+    \centering
+
+
+        \begin{tikzpicture}
+                \node[anchor=south west, inner sep=0] (image) at (0,0){
+    % Use 70-80% of page height for image, rest for caption
+    \includegraphics[width=\textwidth, height=0.75\textheight, keepaspectratio]{cluster_evaluation.png}
+    };
+
+
+         \begin{scope}[x={(image.south east)},y={(image.north west)}]
+        \end{scope}
+    \end{tikzpicture}
+    \vspace{0.2em}  % Small space before caption
+	\captionsetup{font=scriptsize}
+    \caption{%
+        \textbf{Internal Validation Metrics for Cluster Determination}.
+	Evaluation of clustering performance for cluster counts ($k$) ranging from 2 to 14, used to determine the optimal number of groups for the VAE analysis. The red dashed line marks $k=14$. (Left) Silhouette Score, showing a peak at 14 clusters. (Middle) Davies-Bouldin Index, showing optimal separation at 14 clusters. (Right) Calinski-Harabasz Index, showing the highest definition of clusters at 14. These metrics collectively support the classification of the dataset into 14 distinct textual families.
+    }
+    \label{fig:supFig5}
+\end{figure}
+
+
+
+\newpage
+\begin{figure}[htbp]
+    \centering
+
+
+        \begin{tikzpicture}
+                \node[anchor=south west, inner sep=0] (image) at (0,0){
+    % Use 70-80% of page height for image, rest for caption
+ \begin{adjustbox}{trim=0 100 10 100, clip, width=\textwidth}
+    \includegraphics[width=\textwidth, height=0.75\textheight, keepaspectratio]{msa2.pdf}
+    
+ \end{adjustbox}
+    };
+         \begin{scope}[x={(image.south east)},y={(image.north west)}]
+        \end{scope}
+    \end{tikzpicture}
+    \vspace{0.2em}  % Small space before caption
+        \captionsetup{font=scriptsize}
+    \caption{%
+        \textbf{Multiple sequence alignment}. Multiple sequence alignmwnt of section $103060171\_034\_035-103060172\_001\_005$
+    }
+    \label{fig:supFig6}
+\end{figure}
+
+
+
+
+
+\newpage
+\thispagestyle{empty}
+\setcounter{table}{0} % Reset table counter
+\renewcommand{\thetable}{S\arabic{table}} 
+\subsection{Table S1: Random Sample of Manuscript Segments by Cluster}
+\label{tab:supp_random_sample}
+\begin{table}[H]
+\centering
+\captionsetup{font=scriptsize}
+\caption{Random sample of 5 manuscript segments selected from each identified cluster. The \texttt{text\_id} column identifies specific manuscript segments (format: \texttt{row\_[ID]\_[manuscript\_folio\_line]}). The \texttt{silhouette\_score} indicates how well each segment fits within its assigned cluster, with values closer to 1.0 representing better cluster membership.}
+\label{tab:random_cluster_sample}
+\begin{adjustbox}{max width=\textwidth}
+\scalebox{0.6}{
+\begin{tabular}{@{}lclc@{}}
+\toprule
+\textbf{text\_id} & \textbf{cluster\_label} & \textbf{cluster\_size} & \textbf{silhouette\_score} \\
+\midrule
+row\_108\_103060121\_015\_024 & 0 & 18 & 0.16477616 \\
+row\_49\_103060072\_004\_011 & 0 & 18 & 0.43044716 \\
+row\_50\_103060072\_011\_018 & 0 & 18 & 0.4382589 \\
+row\_102\_103060111\_024\_032 & 0 & 18 & 0.41352496 \\
+row\_97\_103060102\_019\_024 & 0 & 18 & 0.10590731 \\
+\addlinespace
+row\_316\_103060342\_032\_035-103060351\_001\_001 & 1 & 379 & 0.96972245 \\
+row\_265\_103060292\_030\_037 & 1 & 379 & 0.96895576 \\
+row\_321\_103060351\_036\_046 & 1 & 379 & 0.96849775 \\
+row\_488\_103060501\_018\_029 & 1 & 379 & 0.9661521 \\
+row\_690\_103060652\_010\_019 & 1 & 379 & 0.95887834 \\
+\addlinespace
+row\_791\_103060731\_031\_041 & 2 & 85 & 0.97866887 \\
+row\_836\_103060771\_016\_026 & 2 & 85 & 0.97771233 \\
+row\_824\_103060761\_029\_033 & 2 & 85 & 0.9786273 \\
+row\_744\_103060692\_010\_018 & 2 & 85 & 0.97879064 \\
+row\_878\_103060801\_041\_041-103060802\_001\_008 & 2 & 85 & 0.9768792 \\
+\addlinespace
+row\_150\_103060181\_043\_044 & 3 & 116 & 0.9143629 \\
+row\_967\_103060881\_026\_037 & 3 & 116 & 0.9774636 \\
+row\_695\_103060652\_038\_040-103060661\_001\_006 & 3 & 116 & 0.94473493 \\
+row\_152\_103060182\_003\_012 & 3 & 116 & 0.977714 \\
+row\_588\_103060572\_029\_034 & 3 & 116 & 0.94130534 \\
+\addlinespace
+row\_449\_103060461\_035\_036 & 4 & 142 & 0.8508773 \\
+row\_910\_103060832\_018\_031 & 4 & 142 & 0.96684736 \\
+row\_435\_103060451\_036\_039 & 4 & 142 & 0.96791303 \\
+row\_465\_103060472\_007\_016 & 4 & 142 & 0.97000146 \\
+row\_918\_103060841\_040\_049 & 4 & 142 & 0.968985 \\
+\addlinespace
+row\_9\_103060032\_009\_017 & 5 & 22 & 0.61855286 \\
+row\_15\_103060042\_003\_010 & 5 & 22 & 0.4794795 \\
+row\_21\_103060051\_019\_028 & 5 & 22 & 0.48100457 \\
+row\_11\_103060041\_003\_012 & 5 & 22 & 0.6074719 \\
+row\_5\_103060031\_017\_023 & 5 & 22 & 0.6247718 \\
+\addlinespace
+row\_930\_103060852\_005\_005 & 6 & 33 & 0.9522164 \\
+row\_958\_103060872\_018\_026 & 6 & 33 & 0.9449788 \\
+row\_974\_103060882\_031\_036 & 6 & 33 & 0.9519467 \\
+row\_543\_103060551\_004\_011 & 6 & 33 & 0.95043355 \\
+row\_905\_103060831\_030\_038 & 6 & 33 & 0.95049435 \\
+\addlinespace
+row\_39\_103060062\_040\_045-103060071\_001\_003 & 7 & 30 & 0.8250536 \\
+row\_30\_103060061\_013\_023 & 7 & 30 & 0.82470834 \\
+row\_33\_103060061\_046\_048-103060062\_001\_002 & 7 & 30 & 0.82540506 \\
+row\_25\_103060052\_016\_025 & 7 & 30 & 0.82491857 \\
+row\_54\_103060081\_021\_022 & 7 & 30 & 0.30584368 \\
+\addlinespace
+row\_523\_103060531\_012\_022 & 8 & 52 & 0.7498298 \\
+row\_539\_103060542\_027\_040 & 8 & 52 & 0.75014687 \\
+row\_936\_103060861\_002\_004 & 8 & 52 & 0.2246029 \\
+row\_548\_103060551\_036\_038-103060552\_001\_008 & 8 & 52 & 0.75017107 \\
+row\_518\_103060522\_029\_035 & 8 & 52 & 0.7501971 \\
+\addlinespace
+row\_74\_103060151\_031\_031 & 9 & 22 & 0.8708765 \\
+row\_71\_103060151\_009\_013 & 9 & 22 & 0.96938527 \\
+row\_76\_103060151\_035\_036 & 9 & 22 & 0.9005629 \\
+row\_85\_103060161\_018\_020-103060162\_001\_003 & 9 & 22 & 0.9743299 \\
+row\_73\_103060151\_019\_027 & 9 & 22 & 0.97441417 \\
+\addlinespace
+row\_811\_103060742\_037\_045 & 10 & 53 & 0.9784878 \\
+row\_818\_103060752\_018\_028 & 10 & 53 & 0.9807768 \\
+row\_880\_103060802\_016\_017 & 10 & 53 & 0.9459809 \\
+row\_771\_103060712\_020\_024 & 10 & 53 & 0.98063856 \\
+row\_799\_103060741\_013\_020 & 10 & 53 & 0.98107725 \\
+\addlinespace
+row\_93\_103060101\_006\_009 & 11 & 17 & 0.3950679 \\
+row\_60\_103060082\_026\_030-103060091\_001\_003 & 11 & 17 & 0.46272314 \\
+row\_66\_103060091\_031\_034-103060092\_001\_005 & 11 & 17 & 0.45717764 \\
+row\_69\_103060092\_030\_036 & 11 & 17 & 0.45747712 \\
+row\_94\_103060101\_019\_024-103060102\_001\_004 & 11 & 17 & 0.60657024 \\
+\addlinespace
+row\_119\_103060131\_022\_024-103060132\_001\_003 & 12 & 15 & 0.95046633 \\
+row\_128\_103060141\_043\_050 & 12 & 15 & 0.95199853 \\
+row\_126\_103060141\_029\_036 & 12 & 15 & 0.9519067 \\
+row\_125\_103060141\_020\_029 & 12 & 15 & 0.9522951 \\
+row\_127\_103060141\_036\_042 & 12 & 15 & 0.95117444 \\
+\addlinespace
+row\_132\_103060142\_026\_036 & 13 & 13 & 0.9854347 \\
+row\_133\_103060142\_036\_044 & 13 & 13 & 0.9870847 \\
+row\_70\_103060152\_048\_048-103060161\_001\_009 & 13 & 13 & 0.9850361 \\
+row\_111\_103060121\_035\_039-103060122\_001\_004 & 13 & 13 & 0.98710716 \\
+row\_112\_103060122\_004\_013 & 13 & 13 & 0.9872882 \\
+\bottomrule
+\end{tabular}}
+\end{adjustbox}
+\end{table}
+\clearpage
+This table presents a random sample of 5 text segments from each of the 14 clusters identified through hierarchical clustering of Talmudic manuscript similarity scores. 
+
+The \texttt{text\_id} follows the format as described in the Data section of Materials and Methods.
+
+\texttt{cluster\_size} indicates the total number of segments belonging to each cluster, while \texttt{silhouette\_score} (ranging from -1 to 1) measures how well each segment fits within its assigned cluster, with higher positive values indicating stronger cluster membership. Note the variation in silhouette scores within clusters (e.g., cluster 0: 0.1059–0.4383 vs. cluster 13: 0.9850–0.9873), suggesting differing degrees of internal coherence among the identified textual families.
+\subsection{Supplementary methods}
+\subsubsection{Fuzzy String Matching}
+To account for orthographic variations, abbreviations, and common scribal errors in Hebrew manuscripts, fuzzy string matching was employed. The \texttt{fixed\_fuzzy\_word\_similarity} function first tokenizes texts into Hebrew words, then identifies exact lexical matches. It subsequently calculates the Gestalt Pattern Matching ratio using Python's \texttt{difflib.SequenceMatcher} \cite{python-difflib} for remaining tokens above a threshold (default 0.7). The final similarity is reported as the harmonic mean (F1 score) of matches from both text directions. This two-stage approach balances precision from exact matches with the flexibility to capture morphological variants, which is crucial for analyzing rabbinic texts where minor spelling differences are frequent.
+
+\subsubsection{N-gram and Bag of Words N-gram}                                                                                                                                     N-gram models capture local character and word patterns to assess textual similarity. A character-based 3-gram Jaccard similarity (\texttt{ngram\_similarity}) compares the overlap of three-character sequences, effectively identifying shared substrings and common phrasing. For a more syntactic and order-insensitive analysis, three bag-of-ngram cosine similarity metrics were implemented: \textbf{Bag-of-Words}, \textbf{Bag-of-Character-Ngrams}, and \textbf{Bag-of-Word-Bigrams}. These models treat texts as unordered collections (or "bags") of their constituent tokens (words, character n-grams, or word pairs) \cite{Jurafsky2009}. The cosine similarity of their frequency vectors provides a measure of lexical overlap that is robust to word order variation, helping distinguish between vocabulary similarity and structural alignment.                                                                                                                                                                                                                                               \subsubsection{Statistical Matching}                                                                                                                                               A composite statistical similarity score (\texttt{statistical\_similarity}) was computed by combining cosine similarity on frequency vectors of character bigrams and trigrams, weighted at 60\% and 40\%, respectively. This method, adapted from techniques common in authorship attribution and stylometry \cite{Eder2016}, creates a profile based on the prevalence of short character sequences. It is sensitive to the habitual scribal "fingerprint" or stylistic consistency within a manuscript tradition, independent of specific word choices.                                                                                                                                                                                                                                                                                                                                                                     \subsubsection{Jaccard Similarity}                                                                                                                                                 Jaccard similarity was used in a sliding window analysis (\texttt{visualize\_alignment\_with\_scores\_simple}) to track local consensus. For non-overlapping 50-character windows across the texts, the Jaccard index \( J(A,B) = |A \cap B| / |A \cup B| \) was calculated on sets of Hebrew words. This provides a fine-grained, position-aware view of textual agreement, highlighting regions of high fidelity or significant divergence in the transmission chain.
+
+\end{document}

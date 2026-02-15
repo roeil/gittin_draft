@@ -1,0 +1,107 @@
+\begin{thebibliography}{18}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Assemani and Assemani(1756)]{vatican}
+S.~E. Assemani and J.~S. Assemani.
+\newblock \emph{Bibliothecae Apostolicae Vaticanae Catalogus}.
+\newblock Typis Sacrae Congregationis, Rome, 1756.
+
+\bibitem[Brody(1998)]{Brody1998}
+Robert Brody.
+\newblock \emph{The Geonim of Babylonia and the Shaping of Medieval Jewish
+  Culture}.
+\newblock Yale University Press, New Haven, 1998.
+
+\bibitem[Eder(2016)]{Eder2016}
+Maciej Eder.
+\newblock Visualization in stylometry: cluster analysis using networks.
+\newblock \emph{Digital Scholarship in the Humanities}, 32\penalty0
+  (1):\penalty0 50--64, 2016.
+
+\bibitem[Friedberg(2022)]{hgarsinan}
+Albert~D. Friedberg.
+\newblock Hachi garsinan: The friedberg project.
+\newblock Digital Database, 2022.
+
+\bibitem[Friedman(2010)]{Friedman2010}
+Shamma Friedman.
+\newblock The manuscripts of the babylonian talmud: A typology based on
+  orthographic and linguistic features.
+\newblock \emph{Tarbiz}, 79\penalty0 (1):\penalty0 1--36, 2010.
+
+\bibitem[Haran(1993)]{haran1993}
+Menahem Haran.
+\newblock \emph{The Biblical Collection}.
+\newblock Magnes Press, Jerusalem, 1993.
+
+\bibitem[Jurafsky and Martin(2009)]{Jurafsky2009}
+Daniel Jurafsky and James~H. Martin.
+\newblock \emph{Speech and Language Processing}.
+\newblock Prentice Hall, 2nd edition, 2009.
+
+\bibitem[Kalmin(2006)]{Kalmin2006}
+Richard Kalmin.
+\newblock \emph{Jewish Babylonia between Persia and Roman Palestine}.
+\newblock Oxford University Press, Oxford, 2006.
+
+\bibitem[Kingma and Welling(2013)]{Kingma2013}
+Diederik~P. Kingma and Max Welling.
+\newblock Auto-encoding variational bayes.
+\newblock \emph{arXiv preprint}, arXiv:1312.6114, 2013.
+\newblock URL \url{https://arxiv.org/abs/1312.6114}.
+
+\bibitem[McInnes and Healy(2017)]{McInnes2017}
+Leland McInnes and John Healy.
+\newblock Accelerated hierarchical density based clustering.
+\newblock In \emph{2017 IEEE International Conference on Data Mining Workshops
+  (ICDMW)}, pages 33--42, 2017.
+\newblock \doi{10.1109/ICDMW.2017.12}.
+
+\bibitem[McInnes et~al.(2017)McInnes, Healy, and Astels]{McInnes2017software}
+Leland McInnes, John Healy, and Steve Astels.
+\newblock \emph{hdbscan: Hierarchical density based clustering}, 2017.
+\newblock URL \url{https://github.com/scikit-learn-contrib/hdbscan}.
+\newblock Python library version 0.8.28.
+
+\bibitem[Moscovitz(2002)]{Moscovitz2002}
+Leib Moscovitz.
+\newblock \emph{Talmudic Reasoning: From Casuistics to Conceptualization}.
+\newblock Mohr Siebeck, T{\"u}bingen, 2002.
+
+\bibitem[Neubauer(1886)]{oxford368}
+Adolf Neubauer.
+\newblock \emph{Catalogue of the Hebrew Manuscripts in the Bodleian Library}.
+\newblock Clarendon Press, Oxford, 1886.
+
+\bibitem[{Python Software Foundation}(2023)]{python-difflib}
+{Python Software Foundation}.
+\newblock difflib --- helpers for computing deltas.
+\newblock \url{https://docs.python.org/3/library/difflib.html}, 2023.
+\newblock Python Standard Library.
+
+\bibitem[Roelli(2020)]{roelli2020}
+Philipp Roelli.
+\newblock Bédier's "paradox" and beyond.
+\newblock \emph{Digital Philology}, 9\penalty0 (1):\penalty0 1--25, 2020.
+
+\bibitem[Sassoon(1932)]{Sassoon1932}
+David~Solomon Sassoon.
+\newblock \emph{Ohel Dawid: Descriptive Catalogue of the Hebrew and Samaritan
+  Manuscripts in the Sassoon Library}.
+\newblock Oxford University Press, Oxford, 1932.
+
+\bibitem[Sokoloff(1990)]{sokoloff1990}
+Michael Sokoloff.
+\newblock \emph{A Dictionary of Jewish Palestinian Aramaic}.
+\newblock Bar Ilan University Press, Ramat Gan, 1990.
+
+\bibitem[Zumthor(1972)]{zumthor1972}
+Paul Zumthor.
+\newblock \emph{Essai de poétique médiévale}.
+\newblock Éditions du Seuil, Paris, 1972.
+
+\end{thebibliography}

@@ -1,0 +1,282 @@
+%% Creator: Inkscape 1.1.2 (0a00cf5339, 2022-02-04), www.inkscape.org
+%% PDF/EPS/PS + LaTeX output extension by Johan Engelen, 2010
+%% Accompanies image file '103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf' (pdf, eps, ps)
+%%
+%% To include the image in your LaTeX document, write
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics{<filename>.pdf}
+%% To scale the image, write
+%%   \def\svgwidth{<desired width>}
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics[width=<desired width>]{<filename>.pdf}
+%%
+%% Images with a different path to the parent latex file can
+%% be accessed with the `import' package (which may need to be
+%% installed) using
+%%   \usepackage{import}
+%% in the preamble, and then including the image with
+%%   \import{<path to file>}{<filename>.pdf_tex}
+%% Alternatively, one can specify
+%%   \graphicspath{{<path to file>/}}
+%% 
+%% For more information, please see info/svg-inkscape on CTAN:
+%%   http://tug.ctan.org/tex-archive/info/svg-inkscape
+%%
+\begingroup%
+  \makeatletter%
+  \providecommand\color[2][]{%
+    \errmessage{(Inkscape) Color is used for the text in Inkscape, but the package 'color.sty' is not loaded}%
+    \renewcommand\color[2][]{}%
+  }%
+  \providecommand\transparent[1]{%
+    \errmessage{(Inkscape) Transparency is used (non-zero) for the text in Inkscape, but the package 'transparent.sty' is not loaded}%
+    \renewcommand\transparent[1]{}%
+  }%
+  \providecommand\rotatebox[2]{#2}%
+  \newcommand*\fsize{\dimexpr\f@size pt\relax}%
+  \newcommand*\lineheight[1]{\fontsize{\fsize}{#1\fsize}\selectfont}%
+  \ifx\svgwidth\undefined%
+    \setlength{\unitlength}{1318.135781bp}%
+    \ifx\svgscale\undefined%
+      \relax%
+    \else%
+      \setlength{\unitlength}{\unitlength * \real{\svgscale}}%
+    \fi%
+  \else%
+    \setlength{\unitlength}{\svgwidth}%
+  \fi%
+  \global\let\svgwidth\undefined%
+  \global\let\svgscale\undefined%
+  \makeatother%
+  \begin{picture}(1,1.4366625)%
+    \lineheight{1}%
+    \setlength\tabcolsep{0pt}%
+    \put(0,0){\includegraphics[width=\unitlength,page=1]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.11978168,1.11301176){\rotatebox{20}{\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}Smith-Waterman\end{tabular}}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=2]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.15996421,1.10891209){\rotatebox{20}{\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}Needleman-Wunsch\end{tabular}}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=3]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.22854448,1.12548428){\rotatebox{20}{\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}Gestalt\end{tabular}}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=4]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.26688129,1.12004104){\rotatebox{20}{\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}Fuzzy Word\end{tabular}}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=5]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.32001624,1.12536995){\rotatebox{20}{\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}3-gram\end{tabular}}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=6]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.36115784,1.12196843){\rotatebox{20}{\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}Statistical\end{tabular}}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=7]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.40093603,1.11757442){\rotatebox{20}{\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}Bag-of-Words\end{tabular}}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=8]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.43426197,1.10848356){\rotatebox{20}{\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}Bag-of-Char-Ngrams\end{tabular}}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=9]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.47858765,1.10739985){\rotatebox{20}{\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}Bag-of-Word-Bigrams\end{tabular}}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=10]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.11526565,1.14234534){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}0.0\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=11]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.11526565,1.17045263){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}0.2\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=12]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.11526565,1.19855994){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}0.4\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=13]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.11526565,1.22666726){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}0.6\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=14]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.11526565,1.25477456){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}0.8\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=15]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.11526565,1.28288186){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}1.0\end{tabular}}}}%
+    \put(0.09675088,1.22281092){\rotatebox{90}{\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Similarity Score\end{tabular}}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=16]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.53543479,1.28661196){\color[rgb]{1,0.54901961,0}\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}\textbf{SW-NW diff: 0.085 (Noticeable)}\end{tabular}}}}%
+    \put(0.14898111,1.23282958){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{0.590}\end{tabular}}}}%
+    \put(0.19479551,1.22087526){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{0.505}\end{tabular}}}}%
+    \put(0.24060993,1.24207436){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{0.656}\end{tabular}}}}%
+    \put(0.28642434,1.21498185){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{0.463}\end{tabular}}}}%
+    \put(0.33223876,1.18599839){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{0.257}\end{tabular}}}}%
+    \put(0.37805315,1.24501513){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{0.677}\end{tabular}}}}%
+    \put(0.42386758,1.21685763){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{0.476}\end{tabular}}}}%
+    \put(0.46968197,1.23895251){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{0.634}\end{tabular}}}}%
+    \put(0.51549636,1.16613206){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{0.115}\end{tabular}}}}%
+    \put(0.23851547,1.32128478){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}Firkovich 187 + vs Vatican 140\end{tabular}}}}%
+    \put(0.26513735,1.30769248){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}Multi algo comparison\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=17]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.12057618,0.83834246){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}0\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=18]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.15977295,0.83834246){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}20\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=19]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.19896972,0.83834246){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}40\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=20]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.2381665,0.83834246){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}60\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=21]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.27736327,0.83834246){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}80\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=22]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.31656003,0.83834246){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}100\end{tabular}}}}%
+    \put(0.22640747,0.82901537){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Vatican 14\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=23]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.11526565,0.8456706){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}0\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=24]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.11526565,0.87465626){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}25\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=25]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.11526565,0.90364192){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}50\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=26]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.11526565,0.93262757){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}75\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=27]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.11526565,0.96161323){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}100\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=28]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.11526565,0.99059889){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}125\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=29]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.11526565,1.01958454){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}150\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=30]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.11526565,1.0485702){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}175\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=31]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.11526565,1.07755586){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}200\end{tabular}}}}%
+    \put(0.10067463,0.9636308){\rotatebox{90}{\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Firkovich\end{tabular}}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=32]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.28519978,0.86734078){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\textbf{Score: 126}\end{tabular}}}}%
+    \put(0.29990331,0.86054463){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\textbf{Global}\end{tabular}}}}%
+    \put(0.22640747,1.08412533){\color[rgb]{0.10196078,0.7372549,0.61176471}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Needleman-Wunsch (Global)\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=33]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.33223876,0.83834246){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}0\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=34]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.37457126,0.83834246){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}20\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=35]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.41690376,0.83834246){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}40\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=36]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.45923627,0.83834246){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}60\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=37]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.50156882,0.83834246){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}80\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=38]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.54390132,0.83834246){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}100\end{tabular}}}}%
+    \put(0.43807004,0.82901537){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Vatican 14\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=39]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.32692822,0.8456706){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}0\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=40]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.32692822,0.87555271){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}25\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=41]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.32692822,0.90543481){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}50\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=42]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.32692822,0.93531697){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}75\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=43]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.32692822,0.96519907){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}100\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=44]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.32692822,0.99508122){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}125\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=45]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.32692822,1.02496333){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}150\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=46]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.32692822,1.05484545){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}175\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=47]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.50206002,0.86734078){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\textbf{Max: 124}\end{tabular}}}}%
+    \put(0.51550704,0.86054463){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\textbf{Local}\end{tabular}}}}%
+    \put(0.43807004,1.08412533){\color[rgb]{0.20392157,0.59607843,0.85882353}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Smith-Waterman (Local)\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=48]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.59237887,1.05506563){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}Alignment Details:\end{tabular}}}}%
+    \put(0.59237887,1.0473295){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}──────────────────────────────\end{tabular}}}}%
+    \put(0.59237887,1.0319511){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}• SW (local): 95 matches + 64 gaps + 2 mismatches = 161 total chars\end{tabular}}}}%
+    \put(0.59237887,1.02421496){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}* 95 matches / 161 tot. chars = 0.590 alignment score\end{tabular}}}}%
+    \put(0.59237887,1.01647882){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}• NW (local): 101 matches + 92 gaps + 7 mismatches = 200 total chars\end{tabular}}}}%
+    \put(0.59237887,1.00874269){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}* 101 matches / 200 tot. chars = 0.505 alignment score\end{tabular}}}}%
+    \put(0.59237887,1.00100655){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}• Longest match: 16 chars\end{tabular}}}}%
+    \put(0.59237887,0.98558121){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}Overall:\end{tabular}}}}%
+    \put(0.59237887,0.97789201){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}• Avg similarity: 0.486\end{tabular}}}}%
+    \put(0.59237887,0.97015587){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}• Std deviation: 0.179\end{tabular}}}}%
+    \put(0.59237887,0.96246668){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}• Agreement: Moderate\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=49]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.337701,0.76787834){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{\textit{Original texts}}\end{tabular}}}}%
+    \put(0.18953721,0.7458427){\color[rgb]{0.54509804,0,0}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\textbf{Firkovich 187 +}\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=50]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.1472047,0.71159435){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}1\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=51]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.1472047,0.69942034){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}2\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=52]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.1472047,0.68724637){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}3\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=53]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.1472047,0.67507241){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}4\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=54]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.1472047,0.66289845){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}5\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=55]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.18953721,0.6385827){\color[rgb]{0.50196078,0.50196078,0.50196078}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\textit{5 lines, 194 charachters}\end{tabular}}}}%
+    \put(0.40119976,0.7458427){\color[rgb]{0.54509804,0,0}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\textbf{Vatican 140}\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=56]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.35886725,0.71159435){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}1\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=57]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.35886725,0.69942034){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}2\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=58]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.35886725,0.68724637){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}3\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=59]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.40119976,0.66293068){\color[rgb]{0.50196078,0.50196078,0.50196078}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\textit{3 lines, 100 charachters}\end{tabular}}}}%
+    \put(0.55359681,0.76725295){\color[rgb]{0,0.39215686,0}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\textbf{Best matching segment}\end{tabular}}}}%
+    \put(0.76274645,0.69246305){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}מכפר לודין ללוד··················· שיאמ· בפני נכת· ו·\end{tabular}}}}%
+    \put(0.54936359,0.66203451){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}|||||||||||||||| ||||| ||||||||| || .\end{tabular}}}}%
+    \put(0.54936359,0.64899095){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}|||| || ||||||||||\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=60]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.76102615,0.63536818){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{Segment Similarity: 0.658}\end{tabular}}}}%
+    \put(0.54936359,0.62377399){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\textit{Legend: | = exact match, · = mismatch, space = gap}\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=61]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.16131554,0.01799338){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}0\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=62]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.24950827,0.01799338){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}50\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=63]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.337701,0.01799338){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}100\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=64]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.42589376,0.01799338){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}150\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=65]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.51408649,0.01799338){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}200\end{tabular}}}}%
+    \put(0.337701,0.00719775){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Text position (chars)\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=66]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.12072792,0.02589787){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}0.0\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=67]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.12072792,0.05049176){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}0.2\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=68]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.12072792,0.07508565){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}0.4\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=69]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.12072792,0.09967955){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}0.6\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=70]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.12072792,0.12427344){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}0.8\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=71]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.12072792,0.14886733){\makebox(0,0)[rt]{\lineheight{1.25}\smash{\begin{tabular}[t]{r}1.0\end{tabular}}}}%
+    \put(0.10509943,0.09612515){\rotatebox{90}{\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Segment similarity\end{tabular}}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=72]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.13450494,0.15123051){\color[rgb]{1,0,0}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}Avg: 0.173\end{tabular}}}}%
+    \put(0.337701,0.16982755){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Segment similarity trend (50-char windows, Jaccard)\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=73]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.75188423,0.22575398){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}S-W\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=74]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.73357622,0.27605492){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}N-W\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=75]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.68721868,0.30281946){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Gest\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=76]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.63450284,0.29352418){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Fuzzy\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=77]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.60009502,0.25251852){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}3-g\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=78]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.60009502,0.19898944){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Stat\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=79]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.63450284,0.15798379){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}BoW\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=80]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.68721868,0.1486886){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}BoC-N\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=81]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.73357622,0.17545314){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}BoW-B\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=82]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.68612697,0.23365801){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}0.2\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=83]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.69862395,0.23883444){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}0.4\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=84]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.71112093,0.24401088){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}0.6\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=85]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.72361791,0.24918731){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}0.8\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=86]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.73611494,0.25436365){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}1.0\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=87]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.71691941,0.22848158){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{0.59}\end{tabular}}}}%
+    \put(0.70238454,0.25260956){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{0.51}\end{tabular}}}}%
+    \put(0.68191968,0.27549483){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{0.66}\end{tabular}}}}%
+    \put(0.65627987,0.25853288){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{0.46}\end{tabular}}}}%
+    \put(0.65412955,0.23557917){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{0.26}\end{tabular}}}}%
+    \put(0.62744058,0.21167002){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{0.68}\end{tabular}}}}%
+    \put(0.6558285,0.19764857){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{0.48}\end{tabular}}}}%
+    \put(0.6816588,0.18294793){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{0.63}\end{tabular}}}}%
+    \put(0.68220297,0.22128795){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{0.12}\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=88]{103060021_001_006_Firkovich187_vs_Vatican140_svg-tex.pdf}}%
+    \put(0.67362999,0.2253353){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{0.486}\end{tabular}}}}%
+    \put(0.67362999,0.31064783){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}6-Algorithm radar\end{tabular}}}}%
+    \put(0.33906658,1.42082408){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{Multi algorithm text comparison - 103060021_001_006: Firkovich 187 + vs Vatican 140}\end{tabular}}}}%
+  \end{picture}%
+\endgroup%

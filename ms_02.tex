@@ -1,0 +1,169 @@
+#!/bin/bash
+# Create and compile the manuscript
+
+echo "Creating manuscript.tex..."
+
+# Create main LaTeX file with actual content
+cat > manuscript.tex << 'EOF'
+\documentclass[12pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage[natbibapa]{apacite}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+% Page layout
+\geometry{margin=1in}
+\onehalfspacing
+
+% Title information
+\title{Computational Analysis of Babylonian Talmud Manuscripts:\\
+A Methodological Exploration of Gittin Tractate Variants}
+\author{Your Name}
+\date{\today}
+
+\begin{document}
+
+% Title page
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+This preliminary work is aimed to methodologically explore key Babylonian Talmud manuscripts of the Gittin tractate which supposedly form the blueprints of the current widely circulated printed edition known as The Vilna Print. In a comparative fashion, I combinatorically align the manuscripts against each other, rearranged where needed to follow the Vilna sequence, and highlight their differences through various means of computational evaluations. At the micro level, I dissect sections of Talmudic paragraphs to find key insights pertain to the syntactical and lexical variations of the manuscripts, which enable a macro-level overview of the idiosyncrasies embedded in each composition and which characterize it as a whole.
+
+Prospectively, these analyses can greatly assist in tracing fluidity of these prehistorical (medieval) mss and how they evolved throughout the generations and handed over to us in the current form of the printed Talmud, as well as conducting stemmatology research that is valuable in deciphering the tempo-spatial relationships among these versions of the Babylonian Gittin Talmud tractate.
+\end{abstract}
+
+\newpage
+
+\section{Introduction}
+
+Fundamentally an oral tradition, the first known handwritten mss of the Babylonian Talmud known to us was composed at the 9th century \citep{reference1}. Throughout the centuries many handwritten versions of the Talmud appeared in various geographical locations, which can differ fundamentally in particular at the Aramaic language sections. The variations can be based on morphological, lexical, and syntactic traditions resulting in stylistic preferences of the authoritative hand - these can result either from direct oral transfer or from copying, or a combinations of both.
+
+\section{Materials and Methods}
+\textit{[Add your methodology section here - describe manuscripts used, data preparation, computational methods]}
+
+\section{Results}
+
+\subsection{Micro-Section Comparison}
+
+To compare each micro section in the Gittin tractate across the mss, where each section is composed of several lines of a page, I adapted several algorithms to align and quantify the similarity between each textual unit. The global Needleman-Wunsch algorithm, the local (by virtue of a '0 restart') Smith-Waterman algorithm, the fuzzy and the character-based 3-gram algorithms are lexical and syntactical sensitive, whereas the bag-of-words based 3-gram and [...] are lenient in their syntactical matching and focus on lexical identities.
+
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{fig1a.png}
+        \caption{Similarity scores between Vilna and Venice editions for the first section.}
+        \label{fig:1a}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{fig1b.png}
+        \caption{Heatmap of Smith-Waterman alignments.}
+        \label{fig:1b}
+    \end{subfigure}
+    
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{fig1c.png}
+        \caption{Heatmap of Needleman-Wunsch alignments.}
+        \label{fig:1c}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{fig1d.png}
+        \caption{Best matching sequence via Smith-Waterman.}
+        \label{fig:1d}
+    \end{subfigure}
+    
+    \begin{subfigure}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{fig1e.png}
+        \caption{Jaccard-based similarity across textual units.}
+        \label{fig:1e}
+    \end{subfigure}
+    \caption{Comparative analysis of manuscript alignments. As the editions at this unit differ only at a single word - the abbreviation in the Venice edition for חכ"א vs חכמים אומרים - the scores are high. Panels (b) and (c) show the heatmaps of the SW (orange) and NW (blue) alignments; a smooth diagonal that grows in shade intensity is an indication of a good alignment - [...]. The best matching sequence decided via SW is indicated in Fig1 (d); except for the mismatches indicated by dots for the above words, the alignment has perfect matching. A Jaccard based similarity (Fig1 e) runs along non-overlapping windows to illustrate the consensus across the textual units.}
+    \label{fig:comparison}
+\end{figure}
+
+In comparison, Supplementary Figure 1 (a) and (b) show 20\% and 100\% positional word scrambling; accordingly the syntactical sensitive algorithms drop in score gradually while the lexical-only aware ones are not significantly changed.
+
+\subsection{Text Reuse Identification}
+
+In order to identify text reuse on a broad scale, I have plotted the entire rows with their various metrics on separate heatmaps for both intra- (within a ms) and inter-alignments (between mss). This highlights regions where text 'leakage' has occurred - as expected from a heavy use of formulaic phrases in the Talmud, which often recycle word and phrase use - indeed it's a strong feature of traditional works in particular. This can be seen in proximity to the diagonal, which suggests repeated key elements of sugiyot, but also in more distant off-diagonal regions. This is amplified by discretizing the continuous scale to 5 integers (Fig. X). Islets appear on rows... [...] a closer look shows that indeed [...]
+
+\subsection{Phenetic Analysis}
+
+I then leveraged the inter-textual similarities to construct for each row in the dataset a 15×15 matrix pertaining to each manuscript. This allows a construction of phenetic dendrograms that reveal the hierarchical relations among the mss based on 1-similarities = distance; while this is not the common cladistic approach used in stemmatology it is nonetheless useful to give a practical sense of the gross differences between the mss. Figure 2 shows a sample of these dendrograms, and hints on a common pattern across some sections of the compositions.
+
+\subsection{Clustering Analysis}
+
+To cluster related sections together it is helpful to utilize these per row and across mss matrices, which make a profile of the rows in terms of distances across the mss. To achieve this, I used HDBSCAN, t-SNE, and autoencoders separately and arrived at a consensus of 13 clusters. Figure X (a) shows the clusters plotted via t-SNE algorithm and bounded by the regions determined from DBSCAN and the autoencoders.
+
+\section{Discussion}
+\textit{[Add your discussion section here]}
+
+\section{Conclusion}
+\textit{[Add your conclusion section here]}
+
+\section{Acknowledgments}
+\textit{[Add acknowledgments if needed]}
+
+\bibliographystyle{apacite}
+\bibliography{references}
+
+\newpage
+\section*{Supplementary Materials}
+\subsection*{Supplementary Figure 1}
+\textit{[Description of scrambled word analysis figures]}
+
+\end{document}
+EOF
+
+echo "Creating references.bib..."
+# Create minimal bibliography
+cat > references.bib << 'EOF'
+@article{reference1,
+  title={Sample reference for Talmud studies},
+  author={Researcher, A.},
+  journal={Journal of Manuscript Studies},
+  volume={42},
+  pages={1--20},
+  year={2023}
+}
+EOF
+
+echo "Creating dummy figures..."
+# Create dummy figures (if imagemagick is available)
+if command -v convert &> /dev/null; then
+    for fig in fig1a fig1b fig1c fig1d fig1e; do
+        convert -size 200x100 gradient:black-white ${fig}.png 2>/dev/null && echo "Created ${fig}.png" || touch ${fig}.png
+    done
+else
+    echo "Imagemagick not found, creating empty figure files..."
+    for fig in fig1a fig1b fig1c fig1d fig1e; do
+        touch ${fig}.png
+    done
+fi
+
+echo "Compiling manuscript..."
+# Compile
+pdflatex -interaction=nonstopmode manuscript.tex
+bibtex manuscript
+pdflatex -interaction=nonstopmode manuscript.tex
+pdflatex -interaction=nonstopmode manuscript.tex
+
+echo "Done! Check manuscript.pdf"
